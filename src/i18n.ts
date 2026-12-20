@@ -37,9 +37,9 @@ const translations: Translations = {
       unavailable: 'No matching package in this channel yet',
     },
     showcase: {
-      kicker: 'Interface',
-      title: 'Operate the radio from a browser',
-      body: 'Decodes and the waterfall on the left, QSO progress and radio control on the right. Phones and tablets open the same interface.',
+      kicker: 'Design and interaction',
+      title: 'Made by a designer',
+      body: 'The author of TX-5DR is a designer, and much of the work went into how it operates: double-click a message to call, drag the TX marker on the waterfall to move your offset, and bind PTT and saved messages to shortcut keys.',
       alt: 'TX-5DR FT8 interface',
     },
     features: {
@@ -191,9 +191,9 @@ const translations: Translations = {
       unavailable: 'このチャンネルには該当するパッケージがまだありません',
     },
     showcase: {
-      kicker: '操作画面',
-      title: 'ブラウザで無線機を操作',
-      body: '左にデコード一覧とウォーターフォール、右に交信の進行と無線機の操作。スマートフォンやタブレットでも同じ画面が開きます。',
+      kicker: 'デザインと操作性',
+      title: 'デザイナーが作った画面',
+      body: 'TX-5DR の作者はデザイナーで、操作の流れに特に力を入れています。メッセージをダブルクリックすれば呼び出し、ウォーターフォール上の送信マーカーをドラッグすれば送信位置を変えられ、PTT やよく使うメッセージはショートカットキーに割り当てられます。',
       alt: 'TX-5DR の FT8 画面',
     },
     features: {
@@ -345,9 +345,9 @@ const translations: Translations = {
       unavailable: '此频道暂无匹配的安装包',
     },
     showcase: {
-      kicker: '操作界面',
-      title: '在浏览器里操作电台',
-      body: '左边是解码列表和瀑布图，右边是通联进度和电台控制。手机和平板打开的也是这个界面。',
+      kicker: '设计与交互',
+      title: '出自设计师之手',
+      body: 'TX-5DR 的作者本身是设计师，操作流程花了很多功夫：双击报文就能呼叫，拖动瀑布图上的发射标记就能换频点，PTT 和常用报文都能绑定快捷键。',
       alt: 'TX-5DR 的 FT8 界面',
     },
     features: {
