@@ -2,7 +2,6 @@
 import { computed } from 'vue';
 import { withBase } from 'vitepress';
 import type { SupportedLocale } from '../../../../src/i18n';
-import AppearanceToggle from './AppearanceToggle.vue';
 
 const props = defineProps<{
   locale: SupportedLocale;
@@ -47,7 +46,6 @@ const navItems = computed(() => [
         >
           {{ languageSwitch.label }}
         </a>
-        <AppearanceToggle :locale="locale" />
       </div>
     </div>
   </header>

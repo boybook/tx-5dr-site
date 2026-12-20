@@ -19,8 +19,6 @@ const translations: Translations = {
       channelEmpty: 'No release is available in this channel yet. You can explicitly select Nightly.',
       nightlyWarning: 'Nightly builds are for testing and may be unstable.',
       migrationGuide: 'Switching channels and migrating from Nightly',
-      themeLight: 'Light',
-      themeDark: 'Dark',
     },
     hero: {
       eyebrow: 'Amateur radio digital station',
@@ -179,8 +177,6 @@ const translations: Translations = {
       channelEmpty: 'このチャンネルにはまだ公開版がありません。Nightly を選択できます。',
       nightlyWarning: 'Nightly は開発版のため不安定な場合があります。',
       migrationGuide: 'チャンネル切替と Nightly からの移行',
-      themeLight: 'ライト',
-      themeDark: 'ダーク',
     },
     hero: {
       eyebrow: 'アマチュア無線のデジタル無線局',
@@ -339,8 +335,6 @@ const translations: Translations = {
       channelEmpty: '此频道暂无可用版本，可主动选择 Nightly 下载。',
       nightlyWarning: 'Nightly 是开发版本，可能不稳定。',
       migrationGuide: '频道切换与 Nightly 迁移指南',
-      themeLight: '亮色',
-      themeDark: '暗色',
     },
     hero: {
       eyebrow: '业余无线电数字电台',
