@@ -79,7 +79,6 @@ const translations: Translations = {
     },
     run: {
       kicker: 'Where it runs',
-      title: 'Install it on a computer, server or phone by the radio',
       body: 'Available for desktop, Linux servers, Docker and Android.',
       guideLink: 'Installation guide',
       desktopName: 'Desktop',
@@ -233,7 +232,6 @@ const translations: Translations = {
     },
     run: {
       kicker: '動作環境',
-      title: '無線機のそばのパソコン、サーバー、スマートフォンに',
       body: 'デスクトップ版、Linux サーバー、Docker、Android の 4 種類を用意しています。',
       guideLink: 'インストールガイド',
       desktopName: 'デスクトップ',
@@ -387,7 +385,6 @@ const translations: Translations = {
     },
     run: {
       kicker: '运行方式',
-      title: '装在电台旁的电脑、服务器或手机上',
       body: '提供桌面版、Linux 服务器、Docker 和 Android 四种安装方式。',
       guideLink: '安装说明',
       desktopName: '桌面版',

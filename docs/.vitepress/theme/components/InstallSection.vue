@@ -122,7 +122,7 @@ function onTabKey(event: KeyboardEvent) {
             {{ t('downloads.kicker') }}
             <span v-if="showCnTag" class="tx-pill tx-pill-stable">CN</span>
           </span>
-          <h2 class="tx-section-title">{{ t('run.title') }}</h2>
+          <h2 class="tx-section-title">{{ t('downloads.title') }}</h2>
           <p class="tx-section-body">{{ t('run.body') }}</p>
         </div>
         <div class="tx-segmented" role="group" :aria-label="t('nav.channelLabel')">
@@ -166,7 +166,7 @@ function onTabKey(event: KeyboardEvent) {
         </p>
       </div>
       <div class="tx-install tx-reveal" style="--i: 2">
-        <div class="tx-install-tabs" role="tablist" :aria-label="t('run.title')" @keydown="onTabKey">
+        <div class="tx-install-tabs" role="tablist" :aria-label="t('run.kicker')" @keydown="onTabKey">
           <button
             v-for="item in METHODS"
             :id="`tx-install-tab-${item.id}`"
