@@ -34,9 +34,9 @@ const translations: Translations = {
       unavailable: 'No matching package in this channel yet',
     },
     showcase: {
-      kicker: 'One page per station',
-      title: 'The whole station in a browser tab',
-      body: 'Decodes, waterfall, QSO progress and radio control share one page. The same interface adapts to tablets and phones.',
+      kicker: 'Interface',
+      title: 'Operate the radio from a browser',
+      body: 'Decodes and the waterfall on the left, QSO progress and radio control on the right. Phones and tablets open the same interface.',
       alt: 'TX-5DR FT8 interface',
     },
     features: {
@@ -77,8 +77,8 @@ const translations: Translations = {
     },
     run: {
       kicker: 'Where it runs',
-      title: 'Install it on whatever sits next to the radio',
-      body: 'All four ways run the complete TX-5DR. Pick the one that suits your station.',
+      title: 'Install it on a computer, server or phone by the radio',
+      body: 'Desktop, Linux server, Docker and Android have the same features. Choose by the device you have next to the radio.',
       guideLink: 'Installation guide',
       desktopName: 'Desktop',
       desktopBody: 'Installers for Windows, macOS and Linux. The best place to start: operate on the same computer, and open it to browsers on other devices when you are ready.',
@@ -186,9 +186,9 @@ const translations: Translations = {
       unavailable: 'このチャンネルには該当するパッケージがまだありません',
     },
     showcase: {
-      kicker: '1 局を 1 ページで',
-      title: 'ブラウザのタブに無線局のすべて',
-      body: 'デコード一覧、ウォーターフォール、交信の進行、無線機の操作が 1 ページにまとまっています。タブレットやスマートフォンでも同じ画面を使えます。',
+      kicker: '操作画面',
+      title: 'ブラウザで無線機を操作',
+      body: '左にデコード一覧とウォーターフォール、右に交信の進行と無線機の操作。スマートフォンやタブレットでも同じ画面が開きます。',
       alt: 'TX-5DR の FT8 画面',
     },
     features: {
@@ -229,8 +229,8 @@ const translations: Translations = {
     },
     run: {
       kicker: '動作環境',
-      title: '無線機のそばにある機器にインストール',
-      body: '4 つの方法はどれも TX-5DR 全体を動かします。無線局の環境に合わせて選んでください。',
+      title: '無線機のそばのパソコン、サーバー、スマートフォンに',
+      body: 'デスクトップ版、Linux サーバー、Docker、Android の機能は同じです。無線機のそばにある機器で選んでください。',
       guideLink: 'インストールガイド',
       desktopName: 'デスクトップ',
       desktopBody: 'Windows、macOS、Linux 用のインストーラー。最初はここから始めるのがおすすめです。同じパソコンで操作でき、必要になれば他の機器のブラウザにも開放できます。',
@@ -338,9 +338,9 @@ const translations: Translations = {
       unavailable: '此频道暂无匹配的安装包',
     },
     showcase: {
-      kicker: '一个页面就是一部电台',
-      title: '浏览器里的完整电台',
-      body: '解码列表、瀑布图、通联进度和电台控制都在一个页面里。平板和手机上用的是同一套界面。',
+      kicker: '操作界面',
+      title: '在浏览器里操作电台',
+      body: '左边是解码列表和瀑布图，右边是通联进度和电台控制。手机和平板打开的也是这个界面。',
       alt: 'TX-5DR 的 FT8 界面',
     },
     features: {
@@ -381,8 +381,8 @@ const translations: Translations = {
     },
     run: {
       kicker: '运行方式',
-      title: '装在电台旁边的任何设备上',
-      body: '四种方式运行的都是完整的 TX-5DR，按你的电台环境选。',
+      title: '装在电台旁的电脑、服务器或手机上',
+      body: '桌面版、Linux 服务器、Docker 和 Android 功能相同，看电台旁边有什么设备来选。',
       guideLink: '安装说明',
       desktopName: '桌面版',
       desktopBody: 'Windows、macOS、Linux 安装包。第一次用推荐从这里开始：装好就能在本机操作，需要时再开放给其他设备的浏览器。',
