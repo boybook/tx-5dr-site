@@ -42,7 +42,6 @@ const translations: Translations = {
     features: {
       kicker: 'Why TX-5DR',
       title: 'Built around how a station is operated',
-      lead: 'Set against a real FT8 recording from the 20 m band, scrolling in step with UTC slots.',
       remoteTitle: 'Operate from anywhere',
       remoteBody: 'Transmit and receive from a browser on a laptop, tablet or phone, over the LAN or the internet.',
       multiTitle: 'Share one radio between operators',
@@ -194,7 +193,6 @@ const translations: Translations = {
     features: {
       kicker: 'TX-5DR の特長',
       title: '無線局の運用に合わせた設計',
-      lead: '20 m バンドで実際に受信した FT8 の録音を背景に、UTC のスロットに合わせて流しています。',
       remoteTitle: 'どこからでも運用',
       remoteBody: 'ノート PC、タブレット、スマートフォンのブラウザから、LAN でもインターネット経由でも送受信できます。',
       multiTitle: '複数人で 1 台を共有',
@@ -346,7 +344,6 @@ const translations: Translations = {
     features: {
       kicker: '为什么用 TX-5DR',
       title: '围绕电台操作来设计',
-      lead: '用一段 20 米波段的真实 FT8 接收录音作背景，随 UTC 时隙实时滚动。',
       remoteTitle: '随时随地远程收发',
       remoteBody: '通过笔记本、平板或手机的浏览器远程收发，支持局域网和公网访问。',
       multiTitle: '多人共用一部电台',

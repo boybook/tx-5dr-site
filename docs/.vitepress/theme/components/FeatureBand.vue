@@ -218,7 +218,6 @@ onBeforeUnmount(() => {
       <div ref="head" class="tx-band-head">
         <span class="tx-kicker">{{ t('features.kicker') }}</span>
         <h2 id="tx-band-title" class="tx-section-title">{{ t('features.title') }}</h2>
-        <p class="tx-section-body">{{ t('features.lead') }}</p>
       </div>
 
       <div class="tx-band-main">
