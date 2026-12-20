@@ -32,6 +32,19 @@ async function copy(key: string, text: string) {
 
 onBeforeUnmount(() => window.clearTimeout(resetTimer));
 
+// Long commands wrap after a slash or a space, never at a hyphen ("--channel"
+// stays whole): a zero-width space follows each slash and a word joiner each
+// hyphen. Both are taken out again when the text is copied.
+const BREAK_HINTS = /[\u200B\u2060]/g;
+const display = (command: string) => command.replace(/\//g, '/\u200B').replace(/-/g, '-\u2060');
+
+function onCopy(event: ClipboardEvent) {
+  const text = window.getSelection()?.toString();
+  if (!text || !event.clipboardData) return;
+  event.clipboardData.setData('text/plain', text.replace(BREAK_HINTS, ''));
+  event.preventDefault();
+}
+
 const guide = (path: string) => withBase(`/guide/${path}`);
 </script>
 
@@ -73,8 +86,8 @@ const guide = (path: string) => withBase(`/guide/${path}`);
           <p>{{ t('run.serverBody') }}</p>
           <p class="tx-run-meta">{{ t('run.serverMeta') }}</p>
           <div class="tx-run-action">
-            <div class="tx-code">
-              <code>{{ serverCommand }}</code>
+            <div class="tx-code" @copy="onCopy">
+              <code>{{ display(serverCommand) }}</code>
               <button type="button" @click="void copy('server', serverCommand)">{{ copied === 'server' ? t('run.copied') : t('run.copy') }}</button>
             </div>
             <a :href="guide('linux-server')" class="tx-link text-sm">{{ t('run.guideLink') }}</a>
@@ -91,9 +104,9 @@ const guide = (path: string) => withBase(`/guide/${path}`);
           <p>{{ t('run.dockerBody') }}</p>
           <p class="tx-run-meta">{{ t('run.dockerMeta') }}</p>
           <div class="tx-run-action">
-            <div class="tx-code">
+            <div class="tx-code" @copy="onCopy">
               <div class="tx-code-stack">
-                <code v-for="command in DOCKER_COMMANDS" :key="command">{{ command }}</code>
+                <code v-for="command in DOCKER_COMMANDS" :key="command">{{ display(command) }}</code>
               </div>
               <button type="button" @click="void copy('docker', DOCKER_COMMANDS.join('\n'))">{{ copied === 'docker' ? t('run.copied') : t('run.copy') }}</button>
             </div>

@@ -1126,12 +1126,6 @@ body.tx-page-home {
   }
 }
 
-@media (min-width: 1200px) {
-  .tx-run {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
 .tx-run-card {
   min-width: 0;
   display: flex;
@@ -1181,7 +1175,7 @@ body.tx-page-home {
 .tx-code {
   position: relative;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.5rem;
   border-radius: 0.875rem;
   padding: 0.625rem 0.625rem 0.625rem 0.875rem;
@@ -1193,16 +1187,12 @@ body.tx-page-home {
 .tx-code code {
   flex: 1;
   min-width: 0;
-  overflow-x: auto;
-  white-space: nowrap;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
   font-family: ui-monospace, "SFMono-Regular", monospace;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   line-height: 1.6;
-  scrollbar-width: none;
-}
-
-.tx-code code::-webkit-scrollbar {
-  display: none;
+  user-select: all;
 }
 
 .tx-code code + code {
@@ -1211,6 +1201,7 @@ body.tx-page-home {
 
 .tx-code-stack {
   display: grid;
+  gap: 0.25rem;
   flex: 1;
   min-width: 0;
 }
