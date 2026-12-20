@@ -17,9 +17,9 @@ TX-5DR 可以自动识别并接收 SSTV，也可以在网页中制作图片、�
 - 保存个人模板，发送增强校准前导和 FSK/CW 台呼识别。
 - 查看接收/发送历史，打开、下载、重发自己的已发送图片或删除记录。
 
-![SSTV 工作区，左侧显示接收图像，右侧显示发送编辑器和发射控制](/guide/screenshots/original/sstv-main.png)
+![SSTV 工作区，左侧显示接收图像和频率，右侧显示收发记录和发射控制](/guide/screenshots/original/sstv-main.png)
 
-*SSTV 工作区同时显示接收纸带、图片编辑器、发送进度、语音 PTT 和 QSO 日志。*
+*SSTV 工作区包含接收纸带、收发记录、发送编辑器、语音 PTT 和 QSO 日志。*
 
 ## 发射前检查
 

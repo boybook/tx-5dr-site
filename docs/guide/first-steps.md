@@ -79,7 +79,7 @@ ICOM WLAN 通过对应的网络控制链路切换 PTT，TCI 则通过 TCI 会话
 
 向导会根据部分电台型号尝试匹配 USB 音频设备，但仍需通过实际接收和发射验证。保存 Profile 后，在 Profile 列表中选中它并点击 **应用**；当前 Profile 则会显示 **重新连接电台**。
 
-![Profile 音频设置中分别选择 RX 输入设备和 TX 输出设备](/guide/screenshots/annotated/profile-audio.png)
+![电台配置中分别选择 RX 输入设备和 TX 输出设备，并测试连接与 PTT](/guide/screenshots/annotated/profile-audio.png)
 
 *输入设备接收电台音频，输出设备向电台发送调制音频。两者需要分别确认。*
 

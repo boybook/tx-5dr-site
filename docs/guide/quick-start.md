@@ -30,16 +30,16 @@
 
 首次进入时，管理员会看到电台配置向导：
 
-1. 选择连接方式。普通 USB CAT 电台通常选择 **Hamlib 直连电台**。
+1. 选择连接方式。普通 USB CAT 电台通常选择 **USB / 串口直连**。
 2. 选择电台厂商、型号和串口。
 3. 点击 **测试连接**，确认电台能响应频率和模式读取。
 4. 选择 PTT 方法，然后点击 **测试 PTT**。
 5. 选择接收音频输入和发射音频输出。
 6. 给 Profile 起一个能识别硬件的名称，例如 `IC-7300 USB`。
 
-![新建 Profile 时选择连接方式、机型和串口，并测试连接与 PTT](/guide/screenshots/annotated/profile-radio.png)
+![新建电台配置时选择连接方式、机型和串口](/guide/screenshots/annotated/profile-radio.png)
 
-*选择连接方式和电台型号后，先测试连接，再测试 PTT。*
+*选择连接方式和电台型号后，在同一页下方先测试连接，再测试 PTT。*
 
 如果你使用 Rigctld、ICOM WLAN 或 TCI，请先查看 [电台兼容性](./radio-compatibility)。
 
@@ -52,9 +52,9 @@
 3. 初次使用保持单路并行通联。
 4. 保存后，在主界面确认该操作员已被选中。
 
-![新建操作员时填写呼号、Grid 和并行通联上限](/guide/screenshots/annotated/operator-create.png)
+![新建操作员时填写呼号和网格坐标](/guide/screenshots/annotated/operator-create.png)
 
-*新建操作员只需要填写通联身份和并行通联上限，硬件连接保存在 Profile 中。*
+*新建操作员只需要填写呼号和网格坐标，同时通联上限在操作员的更多设置里，硬件连接保存在 Profile 中。*
 
 `Profile` 保存硬件与音频配置；操作员保存实际参与通联的呼号和通联设置。切换 Profile 不会替你切换操作员呼号。
 

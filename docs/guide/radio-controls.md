@@ -11,7 +11,7 @@
 
 电台已连接时，也可以直接点击电台名称打开 **电台控制**。频率和工作模式位于主控制栏，不需要进入参数面板。
 
-![电台控制面板，左侧为天馈射频音频控制，右侧为模式和频率控制](/guide/screenshots/annotated/radio-controls.png)
+![电台控制面板，左侧为天馈与射频控制，右侧为模式和频率控制](/guide/screenshots/annotated/radio-controls.png)
 
 *控制项按用途分组；当前电台不支持或暂时不可用的项目会禁用或收起。*
 

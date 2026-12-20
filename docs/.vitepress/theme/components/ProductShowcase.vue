@@ -15,7 +15,7 @@ const shot = computed(() => withBase(`/home/ft8-${props.locale === 'zh-CN' ? 'zh
   <section id="product" class="tx-showcase scroll-mt-8">
     <div class="tx-container">
       <figure class="tx-shot tx-reveal">
-        <img :src="shot" :alt="t('showcase.alt')" width="1800" height="1209" decoding="async">
+        <img :src="shot" :alt="t('showcase.alt')" width="1800" height="1232" decoding="async">
       </figure>
       <div class="tx-showcase-head mt-[clamp(2rem,5vw,3.5rem)]">
         <div class="tx-reveal">
