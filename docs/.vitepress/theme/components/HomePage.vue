@@ -1,77 +1,87 @@
 <script setup lang="ts">
-import { reactive } from 'vue';
-import AndroidClientSection from './AndroidClientSection.vue';
-import ContentSection from './ContentSection.vue';
+import { computed, reactive, ref } from 'vue';
 import DownloadsSection from './DownloadsSection.vue';
-import HeroSection from './HeroSection.vue';
-import HomeHeader from './HomeHeader.vue';
-import InstallCommandSection from './InstallCommandSection.vue';
+import FeatureGrid from './FeatureGrid.vue';
+import HeroStage from './HeroStage.vue';
+import ModeShowcase from './ModeShowcase.vue';
+import ProductShowcase from './ProductShowcase.vue';
+import RunAnywhere from './RunAnywhere.vue';
 import SiteFooter from './SiteFooter.vue';
 import { useHomeData } from '../composables/useHomeData';
+import { useReveal } from '../composables/useReveal';
 
 const home = reactive(useHomeData());
+const root = ref<HTMLElement | null>(null);
+useReveal(root);
+
+const heroLabel = computed(() => {
+  const primary = home.heroDownloadOptions.primary;
+  if (!primary) return '';
+  return home.getHeroAssetLabel(primary, home.system.platform === 'unknown' ? home.t('labels.desktop') : home.platformLabel);
+});
+
+/** The desktop card offers this visitor's desktop package, never the Android one. */
+const desktopPrimary = computed(() => (home.system.platform === 'android' ? null : home.heroDownloadOptions.primary));
+/** The visitor's own platform comes first in the download list. */
+const CARD_FOR_PLATFORM: Record<string, string> = {
+  windows: 'windows',
+  macos: 'macos',
+  linux: 'linux-desktop',
+  android: 'android-client',
+};
+const orderedCards = computed(() => {
+  const own = CARD_FOR_PLATFORM[home.system.platform];
+  return [...home.downloadCards].sort((a, b) => Number(b.key === own) - Number(a.key === own));
+});
+
+const desktopLabel = computed(() => (desktopPrimary.value
+  ? home.t('hero.primaryCta', { platform: home.getPlatformLabel(desktopPrimary.value.platform) })
+  : ''));
 </script>
 
 <template>
-  <div class="tx-home relative min-h-screen overflow-hidden text-slate-900 dark:text-white">
-    <div class="tx-home-shell mx-auto flex min-h-screen max-w-7xl flex-col px-6 py-6 sm:px-8 lg:px-10">
-      <HomeHeader :locale="home.locale" :repo-url="home.REPO_URL" />
+  <div ref="root" class="tx-home">
+    <HeroStage
+      :locale="home.locale"
+      :loading="home.loading"
+      :primary="home.heroDownloadOptions.primary"
+      :alternates="home.heroDownloadOptions.alternates"
+      :download-label="heroLabel"
+      :repo-url="home.REPO_URL"
+      :get-arch-label="home.getArchLabel"
+      :get-package-label="home.getPackageLabel"
+      :get-platform-label="home.getPlatformLabel"
+      :t="home.t"
+    />
 
-      <main class="flex-1">
-        <HeroSection
-          :error="home.error"
-          :format-time="home.formatTime"
-          :get-arch-label="home.getArchLabel"
-          :get-hero-asset-label="home.getHeroAssetLabel"
-          :get-package-label="home.getPackageLabel"
-          :get-platform-label="home.getPlatformLabel"
-          :hero-alternate-assets="home.heroDownloadOptions.alternates"
-          :hero-primary-asset="home.heroDownloadOptions.primary"
-          :loading="home.loading"
-          :locale="home.locale"
-          :manifest="home.effectiveDesktopManifest"
-          :platform-label="home.platformLabel"
-          :repo-url="home.REPO_URL"
-          :system="home.system"
-          :t="home.t"
-        />
+    <main>
+      <ProductShowcase :locale="home.locale" :t="home.t" />
+      <FeatureGrid :t="home.t" />
+      <ModeShowcase :locale="home.locale" :t="home.t" />
+      <RunAnywhere
+        :desktop-primary="desktopPrimary"
+        :desktop-label="desktopLabel"
+        :android-asset="home.androidBridgePrimaryAsset"
+        :server-command="home.serverInstallCommand"
+        :t="home.t"
+      />
+      <DownloadsSection
+        v-model:channel="home.channel"
+        :loading="home.loading"
+        :error="home.error"
+        :manifest="home.effectiveDesktopManifest"
+        :repo-url="home.REPO_URL"
+        :cards="orderedCards"
+        :format-bytes="home.formatBytes"
+        :format-time="home.formatTime"
+        :get-asset-card-title="home.getAssetCardTitle"
+        :get-package-extension-label="home.getPackageExtensionLabel"
+        :get-source-label="home.getSourceLabel"
+        :show-cn-tag="home.showCnDownloadTag"
+        :t="home.t"
+      />
+    </main>
 
-        <ContentSection
-          :title="home.t('labels.highlights')"
-          :items="home.highlightItems"
-          grid-class-name="md:grid-cols-2 xl:grid-cols-3"
-        />
-
-        <ContentSection
-          :title="home.t('labels.deployments')"
-          :items="home.deploymentItems"
-          grid-class-name="lg:grid-cols-3"
-        />
-
-        <AndroidClientSection
-          :asset="home.androidBridgePrimaryAsset"
-          :format-bytes="home.formatBytes"
-          :manifest="home.effectiveAndroidBridgeManifest"
-          :t="home.t"
-        />
-
-        <InstallCommandSection :command="home.serverInstallCommand" :t="home.t" />
-
-        <DownloadsSection
-          v-model:channel="home.channel"
-          :loading="home.loading"
-          :cards="home.downloadCards"
-          :format-bytes="home.formatBytes"
-          :format-time="home.formatTime"
-          :get-asset-card-title="home.getAssetCardTitle"
-          :get-package-extension-label="home.getPackageExtensionLabel"
-          :get-source-label="home.getSourceLabel"
-          :show-cn-tag="home.showCnDownloadTag"
-          :t="home.t"
-        />
-      </main>
-
-      <SiteFooter :app-release-url="home.appReleaseUrl" :locale="home.locale" :repo-url="home.REPO_URL" :t="home.t" />
-    </div>
+    <SiteFooter :app-release-url="home.appReleaseUrl" :locale="home.locale" :repo-url="home.REPO_URL" :t="home.t" />
   </div>
 </template>

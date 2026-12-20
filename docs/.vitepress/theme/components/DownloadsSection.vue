@@ -1,12 +1,17 @@
 <script setup lang="ts">
+import { computed, ref } from 'vue';
+import { withBase } from 'vitepress';
 import type { NormalizedAsset, NormalizedManifest } from '../../../../src/lib/types';
 import DownloadCard from './DownloadCard.vue';
-import { withBase } from 'vitepress';
+
 const emit = defineEmits<{ 'update:channel': [value: 'release' | 'nightly'] }>();
 
-defineProps<{
+const props = defineProps<{
   channel: 'release' | 'nightly';
   loading: boolean;
+  error: string | null;
+  manifest: NormalizedManifest | null;
+  repoUrl: string;
   cards: Array<{
     assets: NormalizedAsset[];
     key: string;
@@ -20,45 +25,81 @@ defineProps<{
   getPackageExtensionLabel: (fileName: string) => string;
   getSourceLabel: (source: 'oss' | 'github' | 'auto') => string;
   showCnTag?: boolean;
-  t: (key: string) => string;
+  t: (key: string, vars?: Record<string, string>) => string;
 }>();
+
+const recentOpen = ref(false);
+const commitsUrl = computed(() => `${props.repoUrl}/commits/main`);
 </script>
 
 <template>
-  <section id="downloads" class="mt-20 scroll-mt-8 space-y-6">
-    <div>
-      <div class="flex flex-wrap items-center gap-2">
-        <h2 class="tx-section-title font-['Space_Grotesk'] text-3xl font-bold text-slate-950 dark:text-white">{{ t('labels.allDownloads') }}</h2>
-        <span
-          v-if="showCnTag"
-          class="tx-cn-badge rounded-full border border-rose-500/18 bg-rose-500/8 px-2 py-0.5 text-[10px] font-semibold tracking-[0.18em] text-rose-700 dark:border-rose-400/20 dark:bg-rose-400/10 dark:text-rose-200"
-        >
-          CN
-        </span>
-        <div class="ml-auto flex items-center gap-4 text-sm" :aria-label="t('nav.channelLabel')">
-          <button type="button" :aria-pressed="channel === 'release'" :class="channel === 'release' ? 'font-semibold text-rose-600 dark:text-rose-300' : 'text-slate-500 dark:text-slate-400'" @click="emit('update:channel', 'release')">{{ t('nav.channelRelease') }}</button>
-          <button type="button" :aria-pressed="channel === 'nightly'" :class="channel === 'nightly' ? 'font-semibold text-rose-600 dark:text-rose-300' : 'text-slate-500 dark:text-slate-400'" @click="emit('update:channel', 'nightly')">{{ t('nav.channelNightly') }}</button>
+  <section id="downloads" class="tx-section scroll-mt-4">
+    <div class="tx-container">
+      <div class="tx-downloads-head tx-reveal">
+        <div>
+          <span class="tx-kicker">
+            {{ t('downloads.kicker') }}
+            <span v-if="showCnTag" class="tx-pill tx-pill-stable">CN</span>
+          </span>
+          <h2 class="tx-section-title">{{ t('downloads.title') }}</h2>
+        </div>
+        <div class="tx-segmented" role="group" :aria-label="t('nav.channelLabel')">
+          <button type="button" :aria-pressed="channel === 'release'" @click="emit('update:channel', 'release')">{{ t('nav.channelRelease') }}</button>
+          <button type="button" :aria-pressed="channel === 'nightly'" @click="emit('update:channel', 'nightly')">{{ t('nav.channelNightly') }}</button>
         </div>
       </div>
-      <p v-if="!loading && cards.every(card => !card.manifest)" class="tx-section-subtitle mt-3 text-sm text-slate-600 dark:text-slate-300">{{ t('nav.channelEmpty') }}</p>
-      <p v-else-if="channel === 'nightly'" class="tx-section-subtitle mt-3 text-sm text-slate-600 dark:text-slate-300">{{ t('nav.nightlyWarning') }}</p>
-      <a :href="withBase('/guide/maintenance.html#更新频道与正式版迁移')" class="mt-2 inline-block text-sm text-slate-500 transition hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-300">{{ t('nav.migrationGuide') }}</a>
-    </div>
-    <div class="grid gap-6 xl:grid-cols-2">
-      <DownloadCard
-        v-for="card in cards"
-        :key="card.key"
-        :assets="card.assets"
-        :format-bytes="formatBytes"
-        :format-time="formatTime"
-        :get-asset-card-title="getAssetCardTitle"
-        :get-package-extension-label="getPackageExtensionLabel"
-        :get-source-label="getSourceLabel"
-        :manifest="card.manifest"
-        :recommended="card.recommended"
-        :t="t"
-        :title="card.title"
-      />
+
+      <div class="tx-reveal" style="--i: 1">
+        <div v-if="manifest" class="tx-release-bar">
+          <strong>{{ t('downloads.version', { version: manifest.version }) }}</strong>
+          <span v-if="manifest.publishedAt">{{ t('downloads.publishedAt', { time: formatTime(manifest.publishedAt) }) }}</span>
+          <span v-if="manifest.commitTitle" class="tx-release-title">{{ manifest.commitTitle }}</span>
+          <button v-if="manifest.recentCommits?.length" type="button" class="tx-release-toggle" :aria-expanded="recentOpen" @click="recentOpen = !recentOpen">
+            {{ recentOpen ? t('downloads.recentHide') : t('downloads.recentUpdates') }}
+          </button>
+        </div>
+        <div v-if="recentOpen && manifest?.recentCommits?.length" class="tx-commits">
+          <a
+            v-for="commit in manifest.recentCommits"
+            :key="`${commit.id}-${commit.publishedAt || commit.shortId}`"
+            :href="commit.id ? `${repoUrl}/commit/${commit.id}` : commitsUrl"
+            target="_blank"
+            rel="noreferrer"
+            class="tx-commit"
+          >
+            <span>{{ commit.title || '—' }}</span>
+            <small>{{ formatTime(commit.publishedAt || null) }}</small>
+            <code>{{ commit.shortId || commit.id }}</code>
+          </a>
+          <a :href="commitsUrl" target="_blank" rel="noreferrer" class="tx-link mt-1 text-sm">{{ t('downloads.viewAllUpdates') }}</a>
+        </div>
+
+        <p v-if="error" class="tx-notice">
+          {{ t('downloads.error') }} <a :href="`${repoUrl}/releases`" target="_blank" rel="noreferrer">GitHub</a>
+        </p>
+        <p v-else-if="!loading && cards.every(card => !card.manifest)" class="tx-notice">{{ t('nav.channelEmpty') }}</p>
+        <p v-else-if="channel === 'nightly'" class="tx-notice">
+          {{ t('nav.nightlyWarning') }}
+          <a :href="withBase('/guide/maintenance.html#更新频道与正式版迁移')">{{ t('nav.migrationGuide') }}</a>
+        </p>
+      </div>
+
+      <div class="tx-download-grid">
+        <DownloadCard
+          v-for="card in cards"
+          :key="card.key"
+          :assets="card.assets"
+          :format-bytes="formatBytes"
+          :format-time="formatTime"
+          :get-asset-card-title="getAssetCardTitle"
+          :get-package-extension-label="getPackageExtensionLabel"
+          :get-source-label="getSourceLabel"
+          :manifest="card.manifest"
+          :recommended="card.recommended"
+          :t="t"
+          :title="card.title"
+        />
+      </div>
     </div>
   </section>
 </template>

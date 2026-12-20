@@ -67,21 +67,6 @@ export function useHomeData() {
   });
   const platformLabel = computed(() => getPlatformLabel(system.value.platform, t));
 
-  const highlightItems = computed(() => [
-    { title: t('highlights.item1Title'), body: t('highlights.item1Body') },
-    { title: t('highlights.item2Title'), body: t('highlights.item2Body') },
-    { title: t('highlights.item3Title'), body: t('highlights.item3Body') },
-    { title: t('highlights.item4Title'), body: t('highlights.item4Body') },
-    { title: t('highlights.item5Title'), body: t('highlights.item5Body') },
-    { title: t('highlights.item6Title'), body: t('highlights.item6Body') },
-  ]);
-
-  const deploymentItems = computed(() => [
-    { title: t('deployments.desktopTitle'), body: t('deployments.desktopBody'), meta: t('deployments.desktopMeta') },
-    { title: t('deployments.serverTitle'), body: t('deployments.serverBody'), meta: t('deployments.serverMeta') },
-    { title: t('deployments.dockerTitle'), body: t('deployments.dockerBody'), meta: t('deployments.dockerMeta') },
-  ]);
-
   const downloadCards = computed(() => [
     {
       key: 'windows',
@@ -127,7 +112,6 @@ export function useHomeData() {
     REPO_URL,
     androidBridgePrimaryAsset,
     catalog,
-    deploymentItems,
     downloadCards,
     effectiveAndroidBridgeManifest,
     effectiveDesktopManifest,
@@ -142,7 +126,6 @@ export function useHomeData() {
     getSourceLabel: (source: 'oss' | 'github' | 'auto') => getSourceLabel(source, t),
     getPlatformLabel: (platform: DetectedSystem['platform']) => getPlatformLabel(platform, t),
     heroDownloadOptions,
-    highlightItems,
     loading,
     locale,
     platformLabel,

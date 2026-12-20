@@ -3,27 +3,24 @@ import { onBeforeUnmount, onMounted, ref } from 'vue';
 import { withBase } from 'vitepress';
 import type { GlobeScene } from '../../../../src/globe/createGlobeScene';
 
-const props = defineProps<{
-  flatLabel: string;
-  globeLabel: string;
-}>();
+const emit = defineEmits<{ ready: [] }>();
 
 const container = ref<HTMLDivElement | null>(null);
 const ready = ref(false);
-const failed = ref(false);
-const view = ref<'globe' | 'flat'>('globe');
 
 let scene: GlobeScene | null = null;
 let stopSignals: (() => void) | null = null;
 let cleanup: Array<() => void> = [];
 
-/** Desktop puts the globe beside the text; a phone puts it below. */
+/** Desktop puts the globe beside the text; tablets and phones put it below. */
 function layoutFor(width: number, height: number) {
-  const wide = width >= 1024;
-  return {
-    offset: (wide ? [width * 0.22, height * 0.04] : [0, height * 0.24]) as [number, number],
-    altitude: wide ? 1.75 : 2.5,
-  };
+  if (width >= 1024) {
+    return { bucket: 'wide', offset: [width * 0.2, height * 0.05] as [number, number], altitude: 1.7 };
+  }
+  if (width >= 640) {
+    return { bucket: 'tablet', offset: [0, height * 0.26] as [number, number], altitude: 3.2 };
+  }
+  return { bucket: 'phone', offset: [0, height * 0.24] as [number, number], altitude: 4.3 };
 }
 
 /** Face the visitor's side of the world, from the clock alone. */
@@ -41,19 +38,16 @@ function supportsWebGL(): boolean {
   }
 }
 
-function setView(next: 'globe' | 'flat') {
-  view.value = next;
-  scene?.setView(next);
+function setView(view: 'globe' | 'flat') {
+  scene?.setView(view);
 }
+
+defineExpose({ setView });
 
 onMounted(async () => {
   const element = container.value;
-  if (!element || !supportsWebGL()) {
-    failed.value = true;
-    return;
-  }
+  if (!element || !supportsWebGL()) return;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const startedAt = performance.now();
 
   try {
     // three.js and the layers load after the page is up; the text never waits for them.
@@ -71,22 +65,26 @@ onMounted(async () => {
       offset: layout.offset,
       onReady: () => {
         ready.value = true;
-        console.info(`[HeroGlobe] ready in ${Math.round(performance.now() - startedAt)} ms`);
+        emit('ready');
       },
     });
     scene.resize(width, height);
-    // Spike: `?globe-debug` hands the globe to the console for measurements.
-    if (new URLSearchParams(window.location.search).has('globe-debug')) {
-      (window as unknown as { __txGlobe?: unknown }).__txGlobe = scene.globe;
-    }
+    // Dev builds only: lets a hidden preview pane force a frame for screenshots.
+    if (import.meta.env.DEV) (window as unknown as { __txGlobe?: GlobeScene }).__txGlobe = scene;
     scene.pointOfView({ lat: 24, lng: homeLongitude(), altitude: layout.altitude });
     stopSignals = playDemoSignals((arcs, rings) => scene?.setFlights(arcs, rings));
 
+    let lastBucket = layout.bucket;
     const resizeObserver = new ResizeObserver(([entry]) => {
       const { width: w, height: h } = entry.contentRect;
       if (w <= 0 || h <= 0) return;
+      const next = layoutFor(w, h);
       scene?.resize(Math.floor(w), Math.floor(h));
-      scene?.setOffset(layoutFor(w, h).offset);
+      scene?.setOffset(next.offset);
+      if (next.bucket !== lastBucket) {
+        lastBucket = next.bucket;
+        scene?.pointOfView({ altitude: next.altitude }, 600);
+      }
     });
     resizeObserver.observe(element);
     cleanup.push(() => resizeObserver.disconnect());
@@ -106,7 +104,6 @@ onMounted(async () => {
     });
   } catch (error) {
     console.warn('[HeroGlobe] failed to start', error);
-    failed.value = true;
   }
 });
 
@@ -120,34 +117,16 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="tx-hero-globe absolute inset-0" :class="{ 'is-ready': ready, 'is-failed': failed }">
-    <div ref="container" class="tx-hero-globe-canvas absolute inset-0" />
-    <div
-      v-if="ready"
-      class="absolute bottom-5 right-5 z-20 flex gap-1 rounded-full border border-white/10 bg-slate-950/70 p-1 backdrop-blur-md"
-    >
-      <button
-        v-for="option in (['globe', 'flat'] as const)"
-        :key="option"
-        type="button"
-        :aria-pressed="view === option"
-        class="rounded-full px-3 py-1.5 text-xs font-semibold transition-colors"
-        :class="view === option ? 'bg-white/15 text-white' : 'text-slate-300/80 hover:text-white'"
-        @click="setView(option)"
-      >
-        {{ option === 'globe' ? props.globeLabel : props.flatLabel }}
-      </button>
-    </div>
-  </div>
+  <div ref="container" class="tx-hero-globe-canvas absolute inset-0" :class="{ 'is-ready': ready }" />
 </template>
 
 <style scoped>
 .tx-hero-globe-canvas {
   opacity: 0;
-  transition: opacity 1.2s ease;
+  transition: opacity 1.6s ease;
 }
 
-.tx-hero-globe.is-ready .tx-hero-globe-canvas {
+.tx-hero-globe-canvas.is-ready {
   opacity: 1;
 }
 </style>

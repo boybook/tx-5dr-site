@@ -96,7 +96,7 @@ onBeforeUnmount(() => {
 <template>
   <button
     type="button"
-    class="tx-home-icon-button inline-flex h-[38px] w-[38px] items-center justify-center rounded-full border border-slate-300/70 bg-white/70 text-slate-700 transition hover:border-rose-400 hover:text-rose-700 dark:border-white/10 dark:bg-white/5 dark:text-slate-200"
+    class="tx-icon-button"
     :aria-label="title"
     :title="title"
     @click="handleToggleAppearance"
