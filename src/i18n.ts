@@ -23,7 +23,9 @@ const translations: Translations = {
     hero: {
       eyebrow: 'Amateur radio digital station',
       title: 'TX-5DR',
-      lead: 'Run TX-5DR next to your radio, then work FT8 and voice from the browser on a laptop, tablet or phone.',
+      leadBefore: 'Modern radio control software with a ',
+      leadEmphasis: 'separate front end and back end',
+      leadAfter: '. Work FT8, CW, RTTY, SSTV and voice from the browser on a laptop, tablet or phone.',
       primaryCta: 'Download {{platform}}',
       androidCta: 'Download for Android',
       otherArchitectures: 'Other architectures',
@@ -174,7 +176,9 @@ const translations: Translations = {
     hero: {
       eyebrow: 'アマチュア無線のデジタル無線局',
       title: 'TX-5DR',
-      lead: '無線機のそばで TX-5DR を動かし、パソコン、タブレット、スマートフォンのブラウザから FT8 と音声で交信できます。',
+      leadBefore: 'モダンな',
+      leadEmphasis: 'フロントエンドとバックエンドを分離した構成',
+      leadAfter: 'の無線機制御ソフト。パソコン、タブレット、スマートフォンのブラウザから FT8、CW、RTTY、SSTV、音声の交信を手軽に行えます。',
       primaryCta: '{{platform}} 版をダウンロード',
       androidCta: 'Android 版をダウンロード',
       otherArchitectures: '他のアーキテクチャ',
@@ -325,7 +329,9 @@ const translations: Translations = {
     hero: {
       eyebrow: '业余无线电数字电台',
       title: 'TX-5DR',
-      lead: '在电台旁运行 TX-5DR，用电脑、平板或手机的浏览器完成 FT8 和语音通联。',
+      leadBefore: '现代的',
+      leadEmphasis: '前后端分离架构',
+      leadAfter: '的电台控制软件，用电脑、平板或手机的浏览器轻松完成 FT8、CW、RTTY、SSTV 和语音通联。',
       primaryCta: '下载 {{platform}}',
       androidCta: '下载 Android 版',
       otherArchitectures: '其他架构',

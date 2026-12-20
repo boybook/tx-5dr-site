@@ -60,7 +60,7 @@ onBeforeUnmount(() => {
         <div class="tx-stage-copy">
           <span class="tx-eyebrow"><span class="tx-signal-dot" />{{ t('hero.eyebrow') }}</span>
           <h1 class="tx-hero-title">{{ t('hero.title') }}</h1>
-          <p class="tx-hero-lead">{{ t('hero.lead') }}</p>
+          <p class="tx-hero-lead">{{ t('hero.leadBefore') }}<em>{{ t('hero.leadEmphasis') }}</em>{{ t('hero.leadAfter') }}</p>
           <div class="tx-hero-actions">
             <DownloadButton
               :primary="primary"

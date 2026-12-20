@@ -417,6 +417,12 @@ body.tx-page-home {
   text-wrap: pretty;
 }
 
+.tx-hero-lead em {
+  font-style: normal;
+  font-weight: 600;
+  color: #fff;
+}
+
 .tx-hero-actions {
   display: flex;
   flex-wrap: wrap;
