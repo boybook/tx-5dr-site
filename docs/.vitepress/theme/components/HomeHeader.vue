@@ -2,6 +2,7 @@
 import { computed } from 'vue';
 import { withBase } from 'vitepress';
 import type { SupportedLocale } from '../../../../src/i18n';
+import BrandIcon from './BrandIcon.vue';
 
 const props = defineProps<{
   locale: SupportedLocale;
@@ -31,7 +32,7 @@ const navItems = computed(() => [
   <header class="tx-header">
     <div class="tx-container tx-header-inner">
       <div class="flex min-w-0 items-center gap-x-6 sm:gap-x-9">
-        <a :href="homeHref" class="tx-brand">TX-5DR</a>
+        <a :href="homeHref" class="tx-brand"><BrandIcon :size="30" />TX-5DR</a>
         <nav class="tx-header-nav" aria-label="Documentation">
           <a v-for="item in navItems" :key="item.href" :href="item.href">{{ item.text }}</a>
         </nav>

@@ -17,8 +17,12 @@ body.tx-page-home {
   --h-fg: #f1f5f9;
   --h-muted: #9aa7bb;
   --h-faint: #64748b;
-  --h-accent: #fb7185;
-  --h-accent-soft: rgba(251, 113, 133, 0.1);
+  /* The talk deck's palette: one radio blue, warm for TX; red lives only in the app icon. */
+  --h-accent: #5ab0ff;
+  --h-accent-solid: #2f7cf6;
+  --h-accent-soft: rgba(47, 124, 246, 0.16);
+  --h-warm: #ffb547;
+  --h-silver: #c9ccd4;
   --h-signal: #7dd3fc;
   --h-signal-soft: rgba(125, 211, 252, 0.1);
   --h-shadow: 0 40px 100px -30px rgba(0, 0, 0, 0.75);
@@ -206,11 +210,14 @@ body.tx-page-home {
 }
 
 .tx-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
   font-family: var(--h-display);
   font-size: 1.0625rem;
   font-weight: 700;
-  letter-spacing: 0.22em;
-  color: #fda4af;
+  letter-spacing: 0.08em;
+  color: var(--h-silver);
 }
 
 .tx-header-nav {
@@ -302,7 +309,7 @@ body.tx-page-home {
   overflow: hidden;
   color: #f8fafc;
   background:
-    radial-gradient(ellipse at 70% 0%, rgba(56, 189, 248, 0.16), transparent 45%),
+    radial-gradient(ellipse at 70% 0%, rgba(47, 124, 246, 0.18), transparent 45%),
     radial-gradient(ellipse at 20% 100%, rgba(249, 115, 22, 0.1), transparent 40%),
     linear-gradient(180deg, #020617 0%, #050a18 100%);
 }
@@ -394,10 +401,25 @@ body.tx-page-home {
   font-weight: 700;
   line-height: 0.92;
   letter-spacing: -0.045em;
-  background: linear-gradient(180deg, #ffffff 35%, #bae6fd 120%);
+  /* The deck's name treatment: silver, with one sheen passing over it. */
+  background-image: linear-gradient(100deg, #c9ccd4 0%, #c9ccd4 40%, #ffffff 50%, #c9ccd4 60%, #c9ccd4 100%);
+  background-size: 300% 100%;
+  background-position: -20% 0;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  animation: tx-sheen 2.4s cubic-bezier(0.45, 0, 0.25, 1) 0.5s both;
+}
+
+@keyframes tx-sheen {
+  from { background-position: 120% 0; }
+  to { background-position: -20% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tx-hero-title {
+    animation: none;
+  }
 }
 
 .tx-hero-lead {
@@ -541,7 +563,7 @@ body.tx-page-home {
   border-radius: 999px;
   background: #fff;
   color: #0b1220;
-  box-shadow: 0 18px 50px -12px rgba(125, 211, 252, 0.35);
+  box-shadow: 0 18px 50px -12px rgba(90, 176, 255, 0.4);
 }
 
 .tx-split-main {
@@ -669,7 +691,7 @@ body.tx-page-home {
   inset: 8% 6% -4%;
   z-index: -1;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(56, 189, 248, 0.2), transparent);
+  background: radial-gradient(closest-side, rgba(47, 124, 246, 0.22), transparent);
   filter: blur(40px);
 }
 
@@ -802,7 +824,7 @@ body.tx-page-home {
 
 .tx-device-screen i:nth-child(4n) {
   width: 55%;
-  background: rgba(251, 113, 133, 0.5);
+  background: rgba(255, 181, 71, 0.55);
 }
 
 .tx-device-laptop {
@@ -1451,11 +1473,52 @@ body.tx-page-home {
   border-radius: 2rem;
   padding: clamp(2.5rem, 6vw, 4.5rem);
   background:
-    radial-gradient(ellipse at 85% 0%, rgba(56, 189, 248, 0.22), transparent 50%),
-    radial-gradient(ellipse at 0% 100%, rgba(244, 63, 94, 0.18), transparent 45%),
+    radial-gradient(ellipse at 85% 0%, rgba(47, 124, 246, 0.24), transparent 50%),
     #050a18;
   box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.14);
   color: #f8fafc;
+}
+
+.tx-closing {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .tx-closing {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+.tx-closing-icon {
+  position: relative;
+  justify-self: center;
+  margin-bottom: 1.5rem;
+}
+
+.tx-closing-icon .tx-brand-icon {
+  width: clamp(128px, 18vw, 220px) !important;
+  height: clamp(128px, 18vw, 220px) !important;
+}
+
+@media (max-width: 899px) {
+  .tx-closing-icon {
+    order: -1;
+    justify-self: start;
+  }
+}
+
+/* The one place red shows outside the icon: its glow on the floor, as in the deck. */
+.tx-closing-icon::after {
+  content: "";
+  position: absolute;
+  left: -60%;
+  right: -60%;
+  bottom: -2.25rem;
+  height: 3.5rem;
+  background: radial-gradient(ellipse at center, rgba(255, 90, 80, 0.22) 0%, rgba(255, 90, 80, 0) 70%);
+  pointer-events: none;
 }
 
 .tx-closing h2 {
@@ -1524,8 +1587,11 @@ body.tx-page-home {
 }
 
 .tx-footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   font-family: var(--h-display);
   font-weight: 700;
-  letter-spacing: 0.2em;
-  color: var(--h-accent);
+  letter-spacing: 0.08em;
+  color: var(--h-silver);
 }

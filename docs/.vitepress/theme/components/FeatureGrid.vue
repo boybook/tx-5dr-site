@@ -7,7 +7,7 @@ defineProps<{
 const operators = [
   { color: '#38bdf8', offset: '1253 Hz', fill: '72%' },
   { color: '#34d399', offset: '1580 Hz', fill: '46%' },
-  { color: '#fb7185', offset: '2110 Hz', fill: '88%' },
+  { color: '#ffb547', offset: '2110 Hz', fill: '88%' },
 ];
 
 const logServices = ['WaveLog', 'QRZ.com', 'LoTW', 'Club Log', 'PSKReporter'];
