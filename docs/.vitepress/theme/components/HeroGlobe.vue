@@ -13,15 +13,18 @@ let scene: GlobeScene | null = null;
 let stopSignals: (() => void) | null = null;
 let cleanup: Array<() => void> = [];
 
-/** Desktop puts the globe beside the text; tablets and phones put it below. */
+/**
+ * Desktop puts the globe beside the text. Tablets and phones fill the stage with
+ * a large globe that rises behind the text, its crown under the headline.
+ */
 function layoutFor(width: number, height: number) {
   if (width >= 1024) {
     return { bucket: 'wide', offset: [width * 0.2, height * 0.05] as [number, number], altitude: 1.7 };
   }
   if (width >= 640) {
-    return { bucket: 'tablet', offset: [0, height * 0.26] as [number, number], altitude: 3.2 };
+    return { bucket: 'tablet', offset: [0, height * 0.16] as [number, number], altitude: 2.1 };
   }
-  return { bucket: 'phone', offset: [0, height * 0.24] as [number, number], altitude: 4.3 };
+  return { bucket: 'phone', offset: [0, height * 0.2] as [number, number], altitude: 3.1 };
 }
 
 /** Face the visitor's side of the world, from the clock alone. */
