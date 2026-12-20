@@ -98,8 +98,8 @@ const translations: Translations = {
       copied: 'Copied',
     },
     downloads: {
-      kicker: 'Download',
-      title: 'Download TX-5DR',
+      kicker: 'Install',
+      title: 'Install TX-5DR',
       version: 'Version {{version}}',
       publishedAt: 'Published {{time}}',
       recentUpdates: 'Recent changes',
@@ -251,8 +251,8 @@ const translations: Translations = {
       copied: 'コピーしました',
     },
     downloads: {
-      kicker: 'ダウンロード',
-      title: 'TX-5DR をダウンロード',
+      kicker: 'インストール',
+      title: 'TX-5DR をインストール',
       version: 'バージョン {{version}}',
       publishedAt: '{{time}} 公開',
       recentUpdates: '最近の変更',
@@ -404,8 +404,8 @@ const translations: Translations = {
       copied: '已复制',
     },
     downloads: {
-      kicker: '下载',
-      title: '下载 TX-5DR',
+      kicker: '安装',
+      title: '安装 TX-5DR',
       version: '版本 {{version}}',
       publishedAt: '{{time}} 发布',
       recentUpdates: '最近更新',
