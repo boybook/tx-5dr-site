@@ -443,45 +443,6 @@ body.tx-page-home {
   color: rgba(148, 163, 184, 0.9);
 }
 
-.tx-stage-footer {
-  position: relative;
-  z-index: 10;
-  display: flex;
-  align-items: flex-end;
-  justify-content: flex-end;
-  gap: 1.5rem;
-  padding-bottom: calc(clamp(5rem, 9vw, 8rem) + 0.5rem);
-  pointer-events: none;
-}
-
-.tx-stage-footer > * {
-  pointer-events: auto;
-}
-
-.tx-view-toggle {
-  display: inline-flex;
-  gap: 0.25rem;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 999px;
-  padding: 0.25rem;
-  background: rgba(2, 6, 23, 0.6);
-  backdrop-filter: blur(10px);
-}
-
-.tx-view-toggle button {
-  border-radius: 999px;
-  padding: 0.375rem 0.875rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: rgba(203, 213, 225, 0.75);
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.tx-view-toggle button[aria-pressed="true"] {
-  background: rgba(255, 255, 255, 0.14);
-  color: #fff;
-}
-
 /* Desktop puts the text beside the globe; a phone puts the globe under the text. */
 @media (max-width: 1023px) {
   .tx-stage-content {
@@ -510,13 +471,6 @@ body.tx-page-home {
 }
 
 @media (max-width: 640px) {
-  .tx-stage-footer {
-    flex-direction: column-reverse;
-    align-items: center;
-    gap: 0.875rem;
-    text-align: center;
-  }
-
   .tx-hero-actions {
     display: grid;
     grid-template-columns: 1fr 1fr;

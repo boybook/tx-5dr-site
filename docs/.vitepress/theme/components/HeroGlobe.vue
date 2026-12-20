@@ -6,6 +6,7 @@ import type { GlobeScene } from '../../../../src/globe/createGlobeScene';
 const emit = defineEmits<{ ready: [] }>();
 
 const container = ref<HTMLDivElement | null>(null);
+const labels = ref<HTMLDivElement | null>(null);
 const ready = ref(false);
 
 let scene: GlobeScene | null = null;
@@ -38,12 +39,6 @@ function supportsWebGL(): boolean {
   }
 }
 
-function setView(view: 'globe' | 'flat') {
-  scene?.setView(view);
-}
-
-defineExpose({ setView });
-
 onMounted(async () => {
   const element = container.value;
   if (!element || !supportsWebGL()) return;
@@ -69,10 +64,14 @@ onMounted(async () => {
       },
     });
     scene.resize(width, height);
+    scene.setLabelContainer(labels.value);
     // Dev builds only: lets a hidden preview pane force a frame for screenshots.
     if (import.meta.env.DEV) (window as unknown as { __txGlobe?: GlobeScene }).__txGlobe = scene;
     scene.pointOfView({ lat: 24, lng: homeLongitude(), altitude: layout.altitude });
-    stopSignals = playDemoSignals((arcs, rings) => scene?.setFlights(arcs, rings));
+    stopSignals = playDemoSignals(({ arcs, rings, markers }) => {
+      scene?.setFlights(arcs, rings);
+      scene?.setMarkers(markers);
+    });
 
     let lastBucket = layout.bucket;
     const resizeObserver = new ResizeObserver(([entry]) => {
@@ -117,7 +116,10 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div ref="container" class="tx-hero-globe-canvas absolute inset-0" :class="{ 'is-ready': ready }" />
+  <div class="tx-hero-globe-canvas absolute inset-0" :class="{ 'is-ready': ready }">
+    <div ref="container" class="absolute inset-0" />
+    <div ref="labels" aria-hidden="true" class="tx-globe-labels" />
+  </div>
 </template>
 
 <style scoped>
@@ -128,5 +130,49 @@ onBeforeUnmount(() => {
 
 .tx-hero-globe-canvas.is-ready {
   opacity: 1;
+}
+
+.tx-globe-labels {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+
+/* Callsign beside a station worth calling, as the client draws it (packages/web index.css). */
+.tx-globe-labels :deep(.globe-marker-label) {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+  font: 600 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 3px rgba(2, 6, 23, 0.95), 0 0 8px rgba(2, 6, 23, 0.8);
+  will-change: transform;
+}
+
+.tx-globe-labels :deep(.globe-marker-label)::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  color: transparent;
+  text-shadow: none;
+  background: linear-gradient(110deg, transparent 38%, rgba(255, 255, 255, 0.95) 50%, transparent 62%);
+  background-size: 300% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tx-globe-labels :deep(.globe-marker-label[data-sheen])::after {
+  animation: globe-label-sheen 0.55s ease-in-out var(--sheen-delay, 0s) 1 both;
+}
+
+@keyframes globe-label-sheen {
+  0% { background-position: 100% 0; opacity: 1; }
+  85% { opacity: 1; }
+  100% { background-position: 0 0; opacity: 0; }
 }
 </style>

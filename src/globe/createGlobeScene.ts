@@ -13,8 +13,7 @@ import {
   needsSidePasses,
 } from './vendor/globeMapProjection';
 import { GLOBE_LAND_CAP_ALTITUDE, LAND_CAP_DEPTH_BIAS, applyGlobeLayerOrder, getCameraNear } from './vendor/globeShell';
-import { createGlobeMarkerLayer } from './vendor/globeMarkerLayer';
-import { createMaidenheadGridLayer } from './vendor/maidenheadGridLayer';
+import { createGlobeMarkerLayer, type GlobeMarker } from './vendor/globeMarkerLayer';
 import { createSolarTerminatorLayer, getSubsolarPoint, latLngToGlobeDirection } from './vendor/solarTerminator';
 
 /**
@@ -27,7 +26,6 @@ import { createSolarTerminatorLayer, getSubsolarPoint, latLngToGlobeDirection } 
 const TERMINATOR_TICK_MS = 60_000;
 const LAND_ORDER_PATCH_FRAMES = 180;
 const TEXTURE_WAIT_FRAMES = 3600;
-const MORPH_MS = 1200;
 /** About four minutes a turn, as the client's presentation backdrop. */
 const BACKDROP_ROTATE_SPEED = 0.25;
 
@@ -72,7 +70,9 @@ export interface GlobeScene {
   resize(width: number, height: number): void;
   setOffset(offset: [number, number]): void;
   setFlights(arcs: GlobeArc[], rings: GlobeRing[]): void;
-  setView(view: 'globe' | 'flat'): void;
+  setMarkers(markers: readonly GlobeMarker[]): void;
+  /** Element that receives the callsign labels, positioned over the canvas. */
+  setLabelContainer(container: HTMLElement | null): void;
   pointOfView(pov: { lat?: number; lng?: number; altitude?: number }, ms?: number): void;
   setActive(active: boolean): void;
   dispose(): void;
@@ -86,17 +86,12 @@ function getLandPolygons(): LandFeature[] {
   return land.type === 'FeatureCollection' ? land.features ?? [] : [land as unknown as LandFeature];
 }
 
-function easeInOutCubic(t: number): number {
-  return t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
-}
-
 type ShellLayer = { mesh: object; altitude: number; setGlobeRadius?: (radius: number) => void };
 
 export function createGlobeScene(container: HTMLElement, options: GlobeSceneOptions): GlobeScene {
   const url = (name: string) => `${options.base.replace(/\/$/, '')}/globe/${name}`;
 
   const projection = createGlobeMapProjection();
-  const gridLayer = createMaidenheadGridLayer(projection);
   const terminatorLayer = createSolarTerminatorLayer(undefined, projection);
   const hazeLayer = createGlobeHazeLayer(projection);
   const markerLayer = createGlobeMarkerLayer(projection);
@@ -143,7 +138,7 @@ export function createGlobeScene(container: HTMLElement, options: GlobeSceneOpti
     .polygonCapMaterial(landCapMaterial)
     .polygonSideColor(() => 'rgba(51, 65, 85, 0.08)')
     .polygonStrokeColor(() => 'rgba(241, 245, 249, 0.2)')
-    .customLayerData([gridLayer, terminatorLayer, hazeLayer, markerLayer])
+    .customLayerData([terminatorLayer, hazeLayer, markerLayer])
     .customThreeObject((layer: object, radius: number) => {
       const shell = layer as ShellLayer;
       if (shell.setGlobeRadius) {
@@ -187,18 +182,11 @@ export function createGlobeScene(container: HTMLElement, options: GlobeSceneOpti
     autoRotateSpeed: number;
     enableZoom: boolean;
     minPolarAngle: number;
-    maxPolarAngle: number;
-    maxDistance: number;
   };
   controls.autoRotate = options.rotate;
   controls.autoRotateSpeed = BACKDROP_ROTATE_SPEED;
   // A page scrolls with the wheel; the globe only turns and pans.
   controls.enableZoom = false;
-  const controlDefaults = {
-    minPolarAngle: controls.minPolarAngle,
-    maxPolarAngle: controls.maxPolarAngle,
-    maxDistance: controls.maxDistance,
-  };
 
   const syncCameraNear = () => {
     const altitude = camera.position.length() / radius - 1;
@@ -208,12 +196,11 @@ export function createGlobeScene(container: HTMLElement, options: GlobeSceneOpti
     camera.updateProjectionMatrix();
   };
 
-  // Globe and flat map: the client's projection passes and drag feel.
-  let flat = false;
+  // Always a globe: the client's projection passes stay at morph 0.
   const uninstallDragFeel = installGlobeDragFeel(globe.controls() as never, {
     getAltitude: () => camera.position.length() / radius - 1,
     getFov: () => camera.fov,
-    isFlat: () => flat,
+    isFlat: () => false,
   });
   const scene = globe.scene() as unknown as { children: unknown[] };
   const findGlobeRoot = () => scene.children.find(child =>
@@ -231,12 +218,6 @@ export function createGlobeScene(container: HTMLElement, options: GlobeSceneOpti
       if (root) sceneSync.sync(root as never);
       syncCameraNear();
       const limits = getFlatMapViewLimits(camera.position.length() / radius - 1, camera.fov, camera.aspect);
-      if (flat && projection.morph >= 1) {
-        const maxLatitude = (limits.maxCenterLatitude * Math.PI) / 180;
-        controls.minPolarAngle = Math.PI / 2 - maxLatitude;
-        controls.maxPolarAngle = Math.PI / 2 + maxLatitude;
-        controls.maxDistance = radius * (1 + limits.maxAltitude);
-      }
       return needsSidePasses(projection.morph, limits.halfWidth);
     },
   });
@@ -302,10 +283,7 @@ export function createGlobeScene(container: HTMLElement, options: GlobeSceneOpti
   const measure = (now: number) => {
     const ratio = governor.frame(now - last, now);
     last = now;
-    if (ratio !== null) {
-      renderer.setPixelRatio(ratio);
-      gridLayer.setPixelScale(ratio / naturalRatio);
-    }
+    if (ratio !== null) renderer.setPixelRatio(ratio);
     governorFrame = requestAnimationFrame(measure);
   };
   const startGovernor = () => {
@@ -313,8 +291,6 @@ export function createGlobeScene(container: HTMLElement, options: GlobeSceneOpti
     governorFrame = requestAnimationFrame(measure);
   };
   startGovernor();
-
-  let morphFrame = 0;
 
   return {
     globe,
@@ -327,32 +303,11 @@ export function createGlobeScene(container: HTMLElement, options: GlobeSceneOpti
     setFlights(arcs, rings) {
       globe.arcsData(arcs).ringsData(rings);
     },
-    setView(view) {
-      flat = view === 'flat';
-      if (flat) {
-        controls.autoRotate = false;
-      } else {
-        Object.assign(controls, controlDefaults);
-        controls.autoRotate = options.rotate;
-      }
-      if (flat) {
-        const pov = globe.pointOfView();
-        const altitude = Math.min(pov.altitude, getFlatMapViewLimits(pov.altitude, camera.fov, camera.aspect).maxAltitude);
-        const maxLatitude = getFlatMapViewLimits(altitude, camera.fov, camera.aspect).maxCenterLatitude;
-        const lat = Math.max(-maxLatitude, Math.min(maxLatitude, pov.lat));
-        globe.pointOfView({ lat, lng: pov.lng, altitude }, MORPH_MS);
-      }
-      cancelAnimationFrame(morphFrame);
-      const start = projection.morph;
-      const target = flat ? 1 : 0;
-      const duration = MORPH_MS * Math.abs(target - start);
-      const startedAt = performance.now();
-      const step = (now: number) => {
-        const t = duration > 0 ? Math.min(1, (now - startedAt) / duration) : 1;
-        projection.setMorph(start + (target - start) * easeInOutCubic(t));
-        if (t < 1) morphFrame = requestAnimationFrame(step);
-      };
-      morphFrame = requestAnimationFrame(step);
+    setMarkers(markers) {
+      markerLayer.setMarkers(markers);
+    },
+    setLabelContainer(element) {
+      markerLayer.setLabelContainer(element);
     },
     pointOfView(pov, ms = 0) {
       globe.pointOfView(pov, ms);
@@ -373,13 +328,11 @@ export function createGlobeScene(container: HTMLElement, options: GlobeSceneOpti
       cancelAnimationFrame(orderFrame);
       cancelAnimationFrame(textureFrame);
       cancelAnimationFrame(governorFrame);
-      cancelAnimationFrame(morphFrame);
       window.clearInterval(sunTimer);
       uninstallPasses();
       uninstallDragFeel();
       terminatorLayer.setReliefTexture(null);
       relief?.dispose();
-      gridLayer.dispose();
       terminatorLayer.dispose();
       hazeLayer.dispose();
       markerLayer.dispose();

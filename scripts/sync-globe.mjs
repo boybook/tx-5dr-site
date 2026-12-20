@@ -19,7 +19,6 @@ const MODULES = [
   'src/utils/globeMapProjection.ts',
   'src/utils/solarTerminator.ts',
   'src/utils/globeAtmosphere.ts',
-  'src/utils/maidenheadGridLayer.ts',
   'src/utils/globeMarkerLayer.ts',
   'src/utils/adaptivePixelRatio.ts',
   'src/components/logbook/globeDragFeel.ts',

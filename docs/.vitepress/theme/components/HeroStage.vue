@@ -21,14 +21,6 @@ defineProps<{
 }>();
 
 const stage = ref<HTMLElement | null>(null);
-const globe = ref<InstanceType<typeof HeroGlobe> | null>(null);
-const globeReady = ref(false);
-const view = ref<'globe' | 'flat'>('globe');
-
-function setView(next: 'globe' | 'flat') {
-  view.value = next;
-  globe.value?.setView(next);
-}
 
 // As the page scrolls the stage away, the text lifts and the globe sinks and dims.
 let frame = 0;
@@ -58,7 +50,7 @@ onBeforeUnmount(() => {
 <template>
   <section ref="stage" class="tx-stage">
     <div class="tx-stage-globe">
-      <HeroGlobe ref="globe" @ready="globeReady = true" />
+      <HeroGlobe />
     </div>
 
     <HomeHeader :locale="locale" :t="t" />
@@ -89,13 +81,6 @@ onBeforeUnmount(() => {
           </div>
           <p v-if="loading" class="tx-hero-loading">{{ t('hero.loading') }}</p>
         </div>
-      </div>
-    </div>
-
-    <div class="tx-container tx-stage-footer">
-      <div class="tx-view-toggle" :style="{ visibility: globeReady ? 'visible' : 'hidden' }">
-        <button type="button" :aria-pressed="view === 'globe'" @click="setView('globe')">{{ t('hero.viewGlobe') }}</button>
-        <button type="button" :aria-pressed="view === 'flat'" @click="setView('flat')">{{ t('hero.viewFlat') }}</button>
       </div>
     </div>
   </section>
