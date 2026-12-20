@@ -77,7 +77,7 @@ const translations: Translations = {
     run: {
       kicker: 'Where it runs',
       title: 'Install it on a computer, server or phone by the radio',
-      body: 'Desktop, Linux server, Docker and Android have the same features. Choose by the device you have next to the radio.',
+      body: 'Available for desktop, Linux servers, Docker and Android.',
       guideLink: 'Installation guide',
       desktopName: 'Desktop',
       desktopBody: 'Installers for Windows, macOS and Linux. The best place to start: operate on the same computer, and open it to browsers on other devices when you are ready.',
@@ -228,7 +228,7 @@ const translations: Translations = {
     run: {
       kicker: '動作環境',
       title: '無線機のそばのパソコン、サーバー、スマートフォンに',
-      body: 'デスクトップ版、Linux サーバー、Docker、Android の機能は同じです。無線機のそばにある機器で選んでください。',
+      body: 'デスクトップ版、Linux サーバー、Docker、Android の 4 種類を用意しています。',
       guideLink: 'インストールガイド',
       desktopName: 'デスクトップ',
       desktopBody: 'Windows、macOS、Linux 用のインストーラー。最初はここから始めるのがおすすめです。同じパソコンで操作でき、必要になれば他の機器のブラウザにも開放できます。',
@@ -379,7 +379,7 @@ const translations: Translations = {
     run: {
       kicker: '运行方式',
       title: '装在电台旁的电脑、服务器或手机上',
-      body: '桌面版、Linux 服务器、Docker 和 Android 功能相同，看电台旁边有什么设备来选。',
+      body: '提供桌面版、Linux 服务器、Docker 和 Android 四种安装方式。',
       guideLink: '安装说明',
       desktopName: '桌面版',
       desktopBody: 'Windows、macOS、Linux 安装包。第一次用推荐从这里开始：装好就能在本机操作，需要时再开放给其他设备的浏览器。',
