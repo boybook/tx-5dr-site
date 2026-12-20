@@ -492,6 +492,11 @@ body.tx-page-home {
   .tx-hero-lead {
     margin-top: 1.125rem;
   }
+
+  .tx-hero-lead-second {
+    display: inline-block;
+    text-wrap: balance;
+  }
 }
 
 /* ---------- Download split button ---------- */
