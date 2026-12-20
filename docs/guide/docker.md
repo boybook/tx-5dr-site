@@ -127,7 +127,7 @@ volumes:
 
 只在确实需要 rigctld 兼容桥接时开放 `4532/tcp`，不要把它直接暴露到公网。实时音频的 UDP、FRP 和兼容传输见[远程监听与语音链路](./realtime-audio)。
 
-跨网络访问时，优先使用 Tailscale、ZeroTier、WireGuard 等私有组网。使用域名、FRP 或反向代理时，在 TX-5DR 的“系统设置 > 访问范围”选择“正式开放部署”，并填写浏览器实际访问的完整 Origin；代理必须转发 WebSocket。
+跨网络访问时，优先使用 Tailscale、ZeroTier、WireGuard 等私有组网。使用域名、FRP 或反向代理时，在 TX-5DR 的“设置 > 远程访问”中选择“正式开放部署”，并填写浏览器实际访问的完整 Origin；代理必须转发 WebSocket。
 
 HTTP 可以工作，但不会加密令牌和控制数据，部分浏览器音频能力也会受到限制。正式远程使用应配置受信任的 HTTPS 证书，不建议把 `8076` 直接暴露到公网。
 
