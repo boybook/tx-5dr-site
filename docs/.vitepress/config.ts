@@ -100,6 +100,12 @@ const wikiSidebar = [
       { text: '开源与许可证', link: '/wiki/about' },
     ],
   },
+  {
+    text: '版本',
+    items: [
+      { text: '更新日志', link: '/wiki/changelog' },
+    ],
+  },
 ];
 
 const pluginApiReferencePages = [
