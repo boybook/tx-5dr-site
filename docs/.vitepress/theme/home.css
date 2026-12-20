@@ -107,19 +107,6 @@ body.tx-page-home {
   color: #fcd34d;
 }
 
-.tx-chip {
-  display: inline-flex;
-  align-items: center;
-  border: 1px solid var(--h-border-strong);
-  border-radius: 999px;
-  padding: 0.3rem 0.75rem;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--h-fg);
-  background: var(--h-surface);
-  white-space: nowrap;
-}
-
 .tx-button {
   display: inline-flex;
   align-items: center;
@@ -701,250 +688,324 @@ body.tx-page-home {
   height: auto;
 }
 
-/* ---------- Feature grid ---------- */
+/* ---------- Highlights over a real FT8 waterfall ---------- */
 
-.tx-features {
+.tx-band {
+  --band-mono: ui-monospace, "SF Mono", "SFMono-Regular", Menlo, "JetBrains Mono", monospace;
+  --band-rx: #34d399;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: clamp(4rem, 9vw, 7rem);
+}
+
+.tx-band-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -2;
+  width: 100%;
+  will-change: transform;
+}
+
+/* Bright at the top, sinking into the page where the copy sits. */
+.tx-band::before,
+.tx-band::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.tx-band::before {
+  inset: 0;
+  background:
+    linear-gradient(180deg, var(--h-bg) 0, rgba(4, 7, 15, 0) 7rem, rgba(4, 7, 15, 0.05) 26%, rgba(4, 7, 15, 0.86) 46%, rgba(4, 7, 15, 0.92) 100%),
+    radial-gradient(70% 55% at 22% 34%, rgba(4, 7, 15, 0.82), rgba(4, 7, 15, 0) 70%);
+}
+
+.tx-band::after {
+  inset: auto 0 0;
+  height: 8rem;
+  background: linear-gradient(180deg, rgba(4, 7, 15, 0), var(--h-bg));
+}
+
+.tx-band-axis {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+  padding: 1.1rem 0 0.5rem;
+  font: 500 0.6875rem var(--band-mono);
+  color: rgba(203, 213, 225, 0.55);
+}
+
+.tx-band-status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.35rem 1.1rem;
+  margin-top: 0.9rem;
+  font: 500 0.75rem var(--band-mono);
+  font-variant-numeric: tabular-nums;
+  color: #cbd5e1;
+}
+
+.tx-band-status > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+
+.tx-band-status b {
+  font-weight: 500;
+  color: var(--h-fg);
+}
+
+.tx-band-live {
+  color: var(--band-rx);
+}
+
+.tx-band-live::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--band-rx);
+  box-shadow: 0 0 8px var(--band-rx);
+  animation: tx-band-pulse 2s ease-in-out infinite;
+}
+
+.tx-band-ring {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  transform: rotate(-90deg);
+}
+
+.tx-band-ring circle {
+  fill: none;
+  stroke-width: 2;
+  stroke: rgba(148, 163, 184, 0.25);
+}
+
+/* One turn per FT8 slot, offset to the UTC clock by the component. */
+.tx-band-ring circle + circle {
+  stroke: var(--h-accent);
+  stroke-linecap: round;
+  stroke-dasharray: 40.84;
+  animation: tx-band-slot 15s linear infinite;
+}
+
+@keyframes tx-band-slot {
+  from { stroke-dashoffset: 40.84; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes tx-band-pulse {
+  50% { opacity: 0.35; }
+}
+
+.tx-band-head {
+  max-width: 40rem;
+  padding-top: clamp(5rem, 13vw, 10rem);
+  text-shadow: 0 2px 24px rgba(4, 7, 15, 0.9);
+}
+
+.tx-band-head .tx-section-body {
+  color: #c3cddb;
+}
+
+.tx-band-markers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.tx-band-rx {
+  position: absolute;
+  width: 28px;
+  margin-left: -2px;
+  border-left: 2px solid var(--band-rx);
+  border-right: 2px solid rgba(52, 211, 153, 0.4);
+  background: linear-gradient(180deg, rgba(52, 211, 153, 0.16), rgba(52, 211, 153, 0));
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.tx-band-rx.is-on {
+  opacity: 1;
+}
+
+.tx-band-rx b {
+  position: absolute;
+  top: -1.15rem;
+  left: -2px;
+  border-radius: 2px;
+  padding: 0.05rem 0.3rem;
+  font: 700 0.625rem var(--band-mono);
+  color: #062b1e;
+  background: var(--band-rx);
+}
+
+.tx-band-main {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 1rem;
-  margin-top: clamp(2.5rem, 5vw, 4rem);
+  gap: 2rem;
+  margin-top: clamp(3rem, 6vw, 4.5rem);
 }
 
-@media (min-width: 700px) {
-  .tx-features {
+.tx-band-more {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.6rem;
+  margin-top: clamp(3rem, 6vw, 4rem);
+}
+
+@media (min-width: 640px) {
+  .tx-band-more {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .tx-feature-wide {
-    grid-column: span 2;
+    gap: 2rem;
   }
 }
 
-@media (min-width: 1024px) {
-  .tx-features {
+@media (min-width: 761px) {
+  .tx-band-main {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem;
+  }
+
+  .tx-band-more {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-.tx-feature {
+@media (min-width: 1025px) {
+  .tx-band-more {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.tx-dec {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border: 1px solid var(--h-border);
-  border-radius: var(--h-radius);
-  padding: clamp(1.5rem, 2.6vw, 2rem);
-  background: var(--h-surface);
-  transition: border-color 0.25s ease, transform 0.25s ease;
+  padding-left: 1rem;
 }
 
-.tx-feature:hover {
-  border-color: var(--h-border-strong);
+.tx-dec::before {
+  content: "";
+  position: absolute;
+  top: 0.2rem;
+  bottom: 0.2rem;
+  left: 0;
+  width: 2px;
+  background: linear-gradient(180deg, var(--band-rx), rgba(52, 211, 153, 0.15));
 }
 
-.tx-feature-icon {
+.tx-dec-tag {
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 0.875rem;
-  background: var(--h-accent-soft);
-  color: var(--h-accent);
+  align-items: baseline;
+  gap: 0.6rem;
+  font: 500 0.75rem var(--band-mono);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  color: var(--band-rx);
 }
 
-.tx-feature-icon.is-signal {
-  background: var(--h-signal-soft);
-  color: var(--h-signal);
+.tx-dec-tag b {
+  font-weight: 500;
 }
 
-.tx-feature h3 {
-  margin-top: 1.25rem;
-  font-family: var(--h-display);
-  font-size: 1.3125rem;
+.tx-dec-tag i {
+  font-style: normal;
+  letter-spacing: 0;
+  color: rgba(203, 213, 225, 0.5);
+}
+
+.tx-dec h3 {
+  margin-top: 0.55rem;
   font-weight: 700;
   line-height: 1.25;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
 }
 
-.tx-feature p {
-  margin-top: 0.75rem;
-  font-size: 0.9375rem;
+.tx-dec p {
+  margin-top: 0.55rem;
   line-height: 1.7;
   color: var(--h-muted);
+  text-shadow: 0 1px 12px rgba(4, 7, 15, 0.95);
   text-wrap: pretty;
 }
 
-.tx-feature-extra {
-  margin-top: auto;
-  padding-top: 1.5rem;
+.tx-band-main h3 {
+  font-family: var(--h-display);
+  font-size: clamp(1.35rem, 2.1vw, 1.7rem);
 }
 
-.tx-chip-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+.tx-band-main p {
+  font-size: 0.98rem;
 }
 
-/* Remote: the same station on three screens. */
-.tx-devices {
-  display: flex;
-  align-items: flex-end;
-  gap: 0.875rem;
+.tx-band-more h3 {
+  font-size: 1rem;
 }
 
-.tx-device {
-  position: relative;
-  border: 1.5px solid var(--h-border-strong);
-  border-radius: 0.625rem;
-  padding: 0.375rem;
-  background: var(--h-surface-2);
+.tx-band-more p {
+  font-size: 0.875rem;
 }
 
-.tx-device-screen {
-  display: grid;
-  gap: 3px;
-  height: 100%;
-  border-radius: 0.375rem;
-  padding: 0.375rem;
-  background: #0b1220;
+.tx-band-more .tx-dec::before {
+  background: rgba(148, 163, 184, 0.35);
 }
 
-.tx-device-screen i {
-  display: block;
-  height: 4px;
-  border-radius: 2px;
-  background: rgba(125, 211, 252, 0.35);
+.tx-band-more .tx-dec-tag {
+  color: #9fc3ee;
 }
 
-.tx-device-screen i:nth-child(3n + 2) {
-  width: 70%;
-  background: rgba(52, 211, 153, 0.45);
+/* Copy shows at once without script; with it, each item "decodes" into view. */
+.tx-band.is-ready .tx-dec h3,
+.tx-band.is-ready .tx-dec p {
+  transition: opacity 0.5s ease 0.15s, transform 0.5s ease 0.15s;
 }
 
-.tx-device-screen i:nth-child(4n) {
-  width: 55%;
-  background: rgba(255, 181, 71, 0.55);
+.tx-band.is-ready .tx-dec:not(.is-in) h3,
+.tx-band.is-ready .tx-dec:not(.is-in) p {
+  opacity: 0;
+  transform: translateY(8px);
 }
 
-.tx-device-laptop {
-  width: 11rem;
-  height: 7rem;
+.tx-band-source {
+  margin-top: clamp(3.5rem, 7vw, 5rem);
+  border-top: 1px solid var(--h-border);
+  padding-block: 1.25rem clamp(3rem, 6vw, 4rem);
+  font: 400 0.75rem var(--band-mono);
+  color: var(--h-faint);
 }
 
-.tx-device-tablet {
-  width: 5.5rem;
-  height: 7rem;
-}
-
-.tx-device-phone {
-  width: 3.25rem;
-  height: 5.75rem;
-  border-radius: 0.75rem;
-}
-
-@media (max-width: 480px) {
-  .tx-devices {
-    gap: 0.5rem;
+@media (max-width: 760px) {
+  .tx-band::before {
+    background: linear-gradient(180deg, var(--h-bg) 0, rgba(4, 7, 15, 0) 4rem, rgba(4, 7, 15, 0.2) 11rem, rgba(4, 7, 15, 0.84) 24rem, rgba(4, 7, 15, 0.92) 100%);
   }
 
-  .tx-device-laptop {
-    width: 9rem;
-    height: 6rem;
+  .tx-band-markers {
+    display: none;
   }
 
-  .tx-device-tablet {
-    width: 4.5rem;
-    height: 6rem;
+  .tx-band-axis span:nth-child(even) {
+    display: none;
   }
-
-  .tx-device-phone {
-    width: 2.75rem;
-    height: 4.75rem;
-  }
-}
-
-/* Several operators on one radio. */
-.tx-operators {
-  display: grid;
-  gap: 0.5rem;
-}
-
-.tx-operator {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  border: 1px solid var(--h-border);
-  border-radius: 0.875rem;
-  padding: 0.625rem 0.875rem;
-  background: var(--h-surface-2);
-  font-size: 0.8125rem;
-  font-weight: 600;
-}
-
-.tx-operator b {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 999px;
-}
-
-.tx-operator span:last-child {
-  margin-left: auto;
-  font-family: ui-monospace, "SFMono-Regular", monospace;
-  font-size: 0.75rem;
-  color: var(--h-muted);
-}
-
-.tx-operator-bar {
-  flex: 1;
-  height: 4px;
-  border-radius: 2px;
-  background: var(--h-border);
-  overflow: hidden;
-}
-
-.tx-operator-bar i {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-}
-
-/* Map: a little arc over a dot field. */
-.tx-map-mini {
-  position: relative;
-  height: 7.5rem;
-  border-radius: 1rem;
-  overflow: hidden;
-  background:
-    radial-gradient(circle, rgba(125, 211, 252, 0.25) 1px, transparent 1.5px) 0 0 / 12px 12px,
-    linear-gradient(180deg, #050a18, #0b1220);
-}
-
-.tx-map-mini svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.tx-map-arc {
-  stroke-dasharray: 18 220;
-  animation: tx-arc 3.2s linear infinite;
-}
-
-.tx-map-arc.is-late {
-  animation-delay: 1.4s;
-}
-
-@keyframes tx-arc {
-  from { stroke-dashoffset: 238; }
-  to { stroke-dashoffset: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tx-map-arc {
+  .tx-band-live::before,
+  .tx-band-ring circle + circle {
     animation: none;
-    stroke-dasharray: none;
+  }
+
+  .tx-band.is-ready .tx-dec h3,
+  .tx-band.is-ready .tx-dec p {
+    transition: none;
   }
 }
 

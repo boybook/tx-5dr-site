@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, reactive, ref } from 'vue';
 import DownloadsSection from './DownloadsSection.vue';
-import FeatureGrid from './FeatureGrid.vue';
+import FeatureBand from './FeatureBand.vue';
 import HeroStage from './HeroStage.vue';
 import ModeShowcase from './ModeShowcase.vue';
 import ProductShowcase from './ProductShowcase.vue';
@@ -56,7 +56,7 @@ const desktopLabel = computed(() => (desktopPrimary.value
 
     <main>
       <ProductShowcase :locale="home.locale" :t="home.t" />
-      <FeatureGrid :t="home.t" />
+      <FeatureBand :t="home.t" />
       <ModeShowcase :locale="home.locale" :t="home.t" />
       <RunAnywhere
         :desktop-primary="desktopPrimary"
