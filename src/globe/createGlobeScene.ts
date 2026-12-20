@@ -12,7 +12,7 @@ import {
   installGlobeMapPasses,
   needsSidePasses,
 } from './vendor/globeMapProjection';
-import { GLOBE_LAND_CAP_ALTITUDE, LAND_CAP_DEPTH_BIAS, applyGlobeLayerOrder, getCameraNear } from './vendor/globeShell';
+import { GLOBE_LAND_CAP_ALTITUDE, LAND_CAP_DEPTH_BIAS, applyGlobeLayerOrder, createArcDashTailFadeSync, getCameraNear } from './vendor/globeShell';
 import { createGlobeMarkerLayer, type GlobeMarker } from './vendor/globeMarkerLayer';
 import { createSolarTerminatorLayer, getSubsolarPoint, latLngToGlobeDirection } from './vendor/solarTerminator';
 
@@ -53,6 +53,8 @@ export interface GlobeArc {
   dashGap: number;
   dashInitialGap: number;
   dashAnimateTime: number;
+  /** Fades the trailing end of each moving dash smoothly to transparent. */
+  dashTailFade?: boolean;
 }
 
 export interface GlobeRing {
@@ -207,7 +209,10 @@ export function createGlobeScene(container: HTMLElement, options: GlobeSceneOpti
     !!child && typeof (child as { getGlobeRadius?: unknown }).getGlobeRadius === 'function') as
     { traverse(callback: (node: never) => void): void } | undefined;
   let root = findGlobeRoot();
-  const sceneSync = createGlobeMapSceneSync(projection);
+  // As in the app: arcs that ask for it get their dash shader patched before first compile.
+  const arcDashFadeSync = createArcDashTailFadeSync();
+  // The two modules type scene nodes separately; both are plain three.js objects.
+  const sceneSync = createGlobeMapSceneSync(projection, node => arcDashFadeSync.visit(node as never));
   const uninstallPasses = installGlobeMapPasses({
     composer: globe.postProcessingComposer() as never,
     scene: scene as never,

@@ -171,6 +171,7 @@ function flightOf(signal: Signal): { arc: GlobeArc; ring: GlobeRing; durationMs:
       dashGap: 1,
       dashInitialGap: 1,
       dashAnimateTime: crossMs,
+      dashTailFade: true,
     },
     ring: {
       id: signal.id,
