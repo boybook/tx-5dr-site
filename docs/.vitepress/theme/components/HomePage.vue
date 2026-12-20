@@ -1,11 +1,10 @@
 <script setup lang="ts">
 import { computed, reactive, ref } from 'vue';
-import DownloadsSection from './DownloadsSection.vue';
 import FeatureBand from './FeatureBand.vue';
 import HeroStage from './HeroStage.vue';
+import InstallSection from './InstallSection.vue';
 import ModeShowcase from './ModeShowcase.vue';
 import ProductShowcase from './ProductShowcase.vue';
-import RunAnywhere from './RunAnywhere.vue';
 import SiteFooter from './SiteFooter.vue';
 import { useHomeData } from '../composables/useHomeData';
 import { useReveal } from '../composables/useReveal';
@@ -22,18 +21,6 @@ const heroLabel = computed(() => {
 
 /** The desktop card offers this visitor's desktop package, never the Android one. */
 const desktopPrimary = computed(() => (home.system.platform === 'android' ? null : home.heroDownloadOptions.primary));
-/** The visitor's own platform comes first in the download list. */
-const CARD_FOR_PLATFORM: Record<string, string> = {
-  windows: 'windows',
-  macos: 'macos',
-  linux: 'linux-desktop',
-  android: 'android-client',
-};
-const orderedCards = computed(() => {
-  const own = CARD_FOR_PLATFORM[home.system.platform];
-  return [...home.downloadCards].sort((a, b) => Number(b.key === own) - Number(a.key === own));
-});
-
 const desktopLabel = computed(() => (desktopPrimary.value
   ? home.t('hero.primaryCta', { platform: home.getPlatformLabel(desktopPrimary.value.platform) })
   : ''));
@@ -58,20 +45,18 @@ const desktopLabel = computed(() => (desktopPrimary.value
       <ProductShowcase :locale="home.locale" :t="home.t" />
       <FeatureBand :t="home.t" />
       <ModeShowcase :locale="home.locale" :t="home.t" />
-      <RunAnywhere
-        :desktop-primary="desktopPrimary"
-        :desktop-label="desktopLabel"
-        :android-asset="home.androidBridgePrimaryAsset"
-        :server-command="home.serverInstallCommand"
-        :t="home.t"
-      />
-      <DownloadsSection
+      <InstallSection
         v-model:channel="home.channel"
         :loading="home.loading"
         :error="home.error"
         :manifest="home.effectiveDesktopManifest"
         :repo-url="home.REPO_URL"
-        :cards="orderedCards"
+        :platform="home.system.platform"
+        :cards="home.downloadCards"
+        :desktop-primary="desktopPrimary"
+        :desktop-label="desktopLabel"
+        :android-asset="home.androidBridgePrimaryAsset"
+        :server-command="home.serverInstallCommand"
         :format-bytes="home.formatBytes"
         :format-time="home.formatTime"
         :get-arch-label="home.getArchLabel"

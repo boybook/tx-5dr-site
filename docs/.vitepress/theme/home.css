@@ -1111,65 +1111,143 @@ body.tx-page-home {
   }
 }
 
-/* ---------- Run anywhere ---------- */
+/* ---------- Install and download ---------- */
 
-.tx-run {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1rem;
-  margin-top: clamp(2.5rem, 5vw, 4rem);
+.tx-install {
+  margin-top: 1.25rem;
+  border: 1px solid var(--h-border);
+  border-radius: var(--h-radius);
+  background: var(--h-surface);
+  overflow: hidden;
 }
 
-@media (min-width: 700px) {
-  .tx-run {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+.tx-install-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: 1px solid var(--h-border);
+}
+
+.tx-install-tabs button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 1rem 0.75rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--h-faint);
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.tx-install-tabs button + button {
+  border-left: 1px solid var(--h-border);
+}
+
+.tx-install-tabs button:hover {
+  color: var(--h-fg);
+}
+
+.tx-install-tabs button[aria-selected="true"] {
+  background: var(--h-surface-2);
+  color: var(--h-fg);
+}
+
+.tx-install-tabs button[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--h-accent);
+}
+
+.tx-install-tabs button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .tx-install-tabs button {
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.75rem 0.25rem;
+    font-size: 0.75rem;
   }
 }
 
-.tx-run-card {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--h-border);
-  border-radius: var(--h-radius);
-  padding: 1.75rem;
-  background: var(--h-surface);
+.tx-install-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem 2rem;
+  padding: 1.5rem 1.25rem;
+  animation: tx-install-in 0.25s ease;
 }
 
-.tx-run-card h3 {
-  margin-top: 1.25rem;
-  font-family: var(--h-display);
-  font-size: 1.375rem;
-  font-weight: 700;
-  letter-spacing: -0.015em;
+@media (min-width: 960px) {
+  .tx-install-panel {
+    grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+    padding: 1.75rem;
+  }
+
+  .tx-install-panel.is-single {
+    grid-template-columns: minmax(0, 40rem);
+  }
 }
 
-.tx-run-card > p {
-  margin-top: 0.75rem;
+@keyframes tx-install-in {
+  from { opacity: 0; transform: translateY(4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tx-install-panel {
+    animation: none;
+  }
+}
+
+.tx-install-body {
   font-size: 0.9375rem;
   line-height: 1.7;
   color: var(--h-muted);
 }
 
 .tx-run-meta {
-  margin-top: 1rem;
+  margin-top: 0.75rem;
   font-size: 0.75rem;
   font-weight: 600;
   color: var(--h-faint);
 }
 
-.tx-run-action {
+.tx-install-action {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
   gap: 0.875rem;
-  margin-top: auto;
-  padding-top: 1.5rem;
+  margin-top: 1.25rem;
 }
 
-.tx-run-action .tx-button {
-  width: 100%;
+.tx-install-action .tx-code {
+  justify-self: stretch;
+}
+
+.tx-install-action .tx-button {
   min-height: 2.75rem;
+  padding-inline: 1.5rem;
   font-size: 0.875rem;
+}
+
+.tx-install-files-label {
+  display: block;
+  margin-bottom: 0.625rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--h-faint);
+}
+
+.tx-install-files .tx-download-table {
+  margin-top: 0;
+  background: transparent;
 }
 
 .tx-code {
@@ -1219,17 +1297,6 @@ body.tx-page-home {
 
 .tx-code button:hover {
   background: rgba(255, 255, 255, 0.16);
-}
-
-.tx-run-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 0.875rem;
-  background: var(--h-surface-2);
-  color: var(--h-fg);
 }
 
 /* ---------- Downloads ---------- */
