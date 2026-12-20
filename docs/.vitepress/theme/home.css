@@ -1279,10 +1279,10 @@ body.tx-page-home {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem 1.25rem;
-  margin-top: 1.75rem;
+  margin-top: 1.25rem;
   border: 1px solid var(--h-border);
   border-radius: 1.125rem;
-  padding: 1rem 1.25rem;
+  padding: 0.75rem 1.25rem;
   background: var(--h-surface);
   font-size: 0.875rem;
   color: var(--h-muted);
@@ -1338,121 +1338,124 @@ body.tx-page-home {
   color: var(--h-accent);
 }
 
-.tx-download-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1rem;
-  margin-top: 1.5rem;
-}
-
-@media (min-width: 760px) {
-  .tx-download-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1100px) {
-  .tx-download-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-.tx-download-card {
-  display: flex;
-  flex-direction: column;
+.tx-download-table {
+  margin-top: 1.25rem;
   border: 1px solid var(--h-border);
   border-radius: var(--h-radius);
-  padding: 1.5rem;
   background: var(--h-surface);
 }
 
-.tx-download-card header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
+.tx-download-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.625rem 1.5rem;
+  align-items: center;
+  padding: 0.875rem 1.25rem;
 }
 
-.tx-download-card h3 {
+.tx-download-row + .tx-download-row {
+  border-top: 1px solid var(--h-border);
+}
+
+@media (min-width: 760px) {
+  .tx-download-row {
+    grid-template-columns: 11rem minmax(0, 1fr) auto;
+  }
+}
+
+.tx-download-row header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.tx-download-row h3 {
   font-family: var(--h-display);
-  font-size: 1.1875rem;
+  font-size: 0.9375rem;
   font-weight: 700;
 }
 
-.tx-download-card header small {
-  font-size: 0.75rem;
+.tx-download-row header small {
+  font-size: 0.6875rem;
   color: var(--h-faint);
   white-space: nowrap;
 }
 
-.tx-download-list {
-  display: grid;
-  gap: 0.5rem;
-  margin-top: 1rem;
+.tx-download-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
 }
 
-.tx-download-item {
-  display: block;
+.tx-download-file {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4375rem;
   border: 1px solid var(--h-border);
-  border-radius: 1rem;
-  padding: 0.875rem 1rem;
+  border-radius: 0.625rem;
+  padding: 0.4375rem 0.6875rem;
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  white-space: nowrap;
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
-.tx-download-item:hover {
+.tx-download-file:hover {
   border-color: var(--h-accent);
   background: var(--h-accent-soft);
 }
 
-.tx-download-item div {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.375rem 0.5rem;
-  font-size: 0.875rem;
+.tx-download-file.is-recommended {
+  border-color: color-mix(in srgb, var(--h-accent) 55%, transparent);
+}
+
+.tx-download-file-name {
   font-weight: 700;
 }
 
-.tx-download-item p {
-  margin-top: 0.375rem;
-  overflow-wrap: anywhere;
+.tx-download-file-ext {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.75rem;
-  color: var(--h-faint);
-}
-
-.tx-download-item .tx-pill {
-  background: var(--h-surface-2);
   color: var(--h-muted);
 }
 
-.tx-download-item .tx-pill.is-recommended {
+.tx-download-file-size {
+  font-size: 0.6875rem;
+  color: var(--h-faint);
+}
+
+.tx-download-file-tag {
+  align-self: center;
+  border-radius: 999px;
+  padding: 0.0625rem 0.4375rem;
   background: var(--h-accent-soft);
+  font-size: 0.6875rem;
+  font-weight: 700;
   color: var(--h-accent);
 }
 
 .tx-download-empty {
-  margin-top: 1rem;
-  border: 1px dashed var(--h-border-strong);
-  border-radius: 1rem;
-  padding: 1.25rem;
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   color: var(--h-faint);
 }
 
 .tx-download-notes {
-  margin-top: auto;
-  padding-top: 1rem;
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
 }
 
 .tx-download-notes summary {
   font-weight: 700;
   color: var(--h-muted);
   cursor: pointer;
+  white-space: nowrap;
+}
+
+.tx-download-notes[open] {
+  grid-column: 1 / -1;
 }
 
 .tx-download-notes p {
-  margin-top: 0.75rem;
+  margin-top: 0.5rem;
   max-height: 16rem;
   overflow: auto;
   white-space: pre-wrap;

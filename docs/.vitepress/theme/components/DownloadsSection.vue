@@ -21,6 +21,7 @@ const props = defineProps<{
   }>;
   formatBytes: (value: number | undefined) => string;
   formatTime: (value: string | null) => string;
+  getArchLabel: (arch: string) => string;
   getAssetCardTitle: (asset: NormalizedAsset, fallbackTitle: string) => string;
   getPackageExtensionLabel: (fileName: string) => string;
   getSourceLabel: (source: 'oss' | 'github' | 'auto') => string;
@@ -84,13 +85,14 @@ const commitsUrl = computed(() => `${props.repoUrl}/commits/main`);
         </p>
       </div>
 
-      <div class="tx-download-grid">
+      <div class="tx-download-table tx-reveal" style="--i: 2">
         <DownloadCard
           v-for="card in cards"
           :key="card.key"
           :assets="card.assets"
           :format-bytes="formatBytes"
           :format-time="formatTime"
+          :get-arch-label="getArchLabel"
           :get-asset-card-title="getAssetCardTitle"
           :get-package-extension-label="getPackageExtensionLabel"
           :get-source-label="getSourceLabel"

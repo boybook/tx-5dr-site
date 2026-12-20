@@ -74,6 +74,7 @@ const desktopLabel = computed(() => (desktopPrimary.value
         :cards="orderedCards"
         :format-bytes="home.formatBytes"
         :format-time="home.formatTime"
+        :get-arch-label="home.getArchLabel"
         :get-asset-card-title="home.getAssetCardTitle"
         :get-package-extension-label="home.getPackageExtensionLabel"
         :get-source-label="home.getSourceLabel"
