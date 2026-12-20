@@ -594,7 +594,6 @@ body.tx-page-home {
 .tx-showcase {
   position: relative;
   z-index: 6;
-  margin-top: clamp(-6rem, -7vw, -3rem);
 }
 
 .tx-showcase-head {
@@ -615,8 +614,12 @@ body.tx-page-home {
 }
 
 .tx-shot {
+  --shot-p: 1;
   position: relative;
   margin: 0;
+  opacity: var(--shot-p);
+  transform: translateY(calc((1 - var(--shot-p)) * 48px)) scale(calc(0.96 + var(--shot-p) * 0.04));
+  will-change: opacity, transform;
 }
 
 .tx-shot::before {
