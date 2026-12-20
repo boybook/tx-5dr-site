@@ -6,7 +6,8 @@ import { withBase } from 'vitepress';
  * The TX-5DR app icon, drawn the way the talk deck draws it: the three layers of
  * the macOS Icon Composer file (Earth, red TX glass, silver 5DR glass) on the dark
  * squircle, with a specular light catching the glass bevels. With `lit` the light
- * sweeps across once the icon comes into view, then drifts slowly.
+ * sweeps across once the icon comes into view, then drifts slowly; while a mouse
+ * moves on the page the light follows it, and the icon tilts with it.
  */
 const props = withDefaults(defineProps<{
   /** Side in pixels; CSS on a parent may override it. */
@@ -75,6 +76,7 @@ const earth = place(LAYERS.earth);
 const tx = place(LAYERS.tx);
 const dr = place(LAYERS.dr);
 const src = (path: string) => withBase(path);
+const tilt = (deg: number) => Math.max(-7, Math.min(7, deg)).toFixed(2);
 
 /** Where the light rests when nothing moves it, in icon points. */
 const REST = { x: 640, y: -240 };
@@ -102,21 +104,72 @@ function sweepAt(t: number, keys: number[]) {
   return keys[keys.length - 1];
 }
 
+/**
+ * When the mouse leads, the light stays on a ring outside the plate, on the
+ * mouse's side: never in front of the glass, where it would wash the letters
+ * out, and always low enough to rake across the bevels. Radii in icon points.
+ */
+const RING = { near: 840, far: 1120 };
+/** The mouse leads the light for this long after it last moved, then the drift takes over again. */
+const POINTER_HOLD_MS = 2600;
+/** Share of the remaining angle and distance the light covers each frame. */
+const FOLLOW = 0.09;
+const CENTRE = 512;
+
 let frame = 0;
 let started = 0;
 let visible = false;
 let observer: IntersectionObserver | null = null;
+let pointer: { x: number; y: number; at: number } | null = null;
+
+/** The mouse seen from the icon centre: its direction, and a distance eased so a far mouse still keeps the light close. */
+function pointerTarget(clientX: number, clientY: number) {
+  const box = root.value?.getBoundingClientRect();
+  if (!box || box.width === 0) return null;
+  const dx = (clientX - (box.left + box.width / 2)) / box.width;
+  const dy = (clientY - (box.top + box.height / 2)) / box.height;
+  const away = Math.hypot(dx, dy);
+  // A mouse right on the icon lights it from above.
+  const angle = away > 0.05 ? Math.atan2(dy, dx) : -Math.PI / 2;
+  const radius = RING.near + (RING.far - RING.near) * Math.tanh(away / 2);
+  return { x: CENTRE + radius * Math.cos(angle), y: CENTRE + radius * Math.sin(angle) };
+}
+
+function onPointerMove(event: PointerEvent) {
+  if (event.pointerType === 'touch') return;
+  const target = pointerTarget(event.clientX, event.clientY);
+  if (target) pointer = { ...target, at: performance.now() };
+}
+
+function autoTarget(elapsed: number) {
+  if (elapsed < SWEEP_MS) {
+    const t = elapsed / SWEEP_MS;
+    return { x: sweepAt(t, SWEEP_X), y: sweepAt(t, SWEEP_Y) };
+  }
+  const phase = ((elapsed - SWEEP_MS) % DRIFT_MS) / DRIFT_MS;
+  return { x: REST.x - 130 * (1 - Math.cos(phase * Math.PI * 2)), y: REST.y };
+}
+
+/**
+ * Moves the light part of the way to the target around the icon centre, not in a
+ * straight line, so crossing from one side to the other never passes in front.
+ */
+function approach(current: { x: number; y: number }, target: { x: number; y: number }) {
+  const from = { a: Math.atan2(current.y - CENTRE, current.x - CENTRE), r: Math.hypot(current.x - CENTRE, current.y - CENTRE) };
+  const to = { a: Math.atan2(target.y - CENTRE, target.x - CENTRE), r: Math.hypot(target.x - CENTRE, target.y - CENTRE) };
+  let turn = to.a - from.a;
+  if (turn > Math.PI) turn -= Math.PI * 2;
+  if (turn < -Math.PI) turn += Math.PI * 2;
+  const angle = from.a + turn * FOLLOW;
+  const radius = from.r + (to.r - from.r) * FOLLOW;
+  return { x: CENTRE + radius * Math.cos(angle), y: CENTRE + radius * Math.sin(angle) };
+}
 
 function tick(now: number) {
   if (!started) started = now;
-  const elapsed = now - started;
-  if (elapsed < SWEEP_MS) {
-    const t = elapsed / SWEEP_MS;
-    light.value = { x: sweepAt(t, SWEEP_X), y: sweepAt(t, SWEEP_Y) };
-  } else {
-    const phase = ((elapsed - SWEEP_MS) % DRIFT_MS) / DRIFT_MS;
-    light.value = { x: REST.x - 130 * (1 - Math.cos(phase * Math.PI * 2)), y: REST.y };
-  }
+  const following = pointer && now - pointer.at < POINTER_HOLD_MS;
+  const target = following ? pointer! : autoTarget(now - started);
+  light.value = approach(light.value, target);
   frame = visible ? requestAnimationFrame(tick) : 0;
 }
 
@@ -128,11 +181,13 @@ onMounted(() => {
     if (visible && !frame) frame = requestAnimationFrame(tick);
   }, { threshold: 0.2 });
   observer.observe(root.value);
+  window.addEventListener('pointermove', onPointerMove, { passive: true });
 });
 
 onBeforeUnmount(() => {
   observer?.disconnect();
   cancelAnimationFrame(frame);
+  window.removeEventListener('pointermove', onPointerMove);
 });
 </script>
 
@@ -143,7 +198,7 @@ onBeforeUnmount(() => {
     :style="{
       width: `${size}px`,
       height: `${size}px`,
-      transform: lit ? `perspective(1600px) rotateX(${(((light.y + 200) / 1024) * -6).toFixed(2)}deg) rotateY(${(((light.x - 512) / 1024) * 9).toFixed(2)}deg)` : undefined,
+      transform: lit ? `perspective(1600px) rotateX(${tilt(((light.y + 200) / 1024) * -6)}deg) rotateY(${tilt(((light.x - 512) / 1024) * 9)}deg)` : undefined,
     }"
     aria-hidden="true"
   >
