@@ -12,6 +12,7 @@ defineProps<{
  */
 const WATERFALL = { seconds: 120, hop: 0.08, rows: 1500, bins: 461 };
 const ROW_PX = 2;
+const BOTTOM_GAP_PX = 96;
 
 /** Each highlight carries an FT8 free-text tag (13 characters at most). */
 const main = [
@@ -67,7 +68,8 @@ function layout() {
   const band = section.value;
   const element = canvas.value;
   if (!band || !element) return;
-  visibleRows = Math.ceil(band.offsetHeight / ROW_PX) + 2;
+  // stop short of the section edge; the fade below covers the last rows
+  visibleRows = Math.ceil(Math.max(0, band.offsetHeight - BOTTOM_GAP_PX) / ROW_PX) + 2;
   element.width = WATERFALL.bins;
   element.height = visibleRows;
   element.style.height = `${visibleRows * ROW_PX}px`;
