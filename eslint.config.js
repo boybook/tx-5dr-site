@@ -11,6 +11,8 @@ export default defineConfig([
     'docs/.vitepress/cache',
     'docs/.vitepress/dist',
     'src/hooks/**',
+    // Copied from the client by scripts/sync-globe.mjs; linted there.
+    'src/globe/vendor/**',
     'src/test/setup.ts',
   ]),
   {

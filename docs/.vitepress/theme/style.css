@@ -540,3 +540,25 @@ body.tx-page-home::before {
   line-height: 1.6;
   text-align: center;
 }
+
+/* Spike: the dark stage behind the hero globe (the client's GLOBE_BACKDROP_CLASS). */
+.tx-globe-stage {
+  background:
+    radial-gradient(circle at top, rgba(56, 189, 248, 0.18), transparent 30%),
+    radial-gradient(circle at bottom, rgba(249, 115, 22, 0.16), transparent 26%),
+    linear-gradient(180deg, rgba(2, 6, 23, 0.98), rgba(6, 10, 20, 1));
+  color: #f8fafc;
+}
+
+/* Text stays readable where the globe runs under it on a phone. */
+@media (max-width: 1023px) {
+  .tx-globe-stage::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 55%;
+    z-index: 5;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(2, 6, 23, 0.85), transparent);
+  }
+}

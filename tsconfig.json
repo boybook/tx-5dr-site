@@ -24,6 +24,7 @@
     "docs/**/*.vue",
     "src/config/**/*.ts",
     "src/lib/**/*.ts",
+    "src/globe/**/*.ts",
     "src/i18n.ts",
     "src/env.d.ts",
     "vitest.config.ts"
