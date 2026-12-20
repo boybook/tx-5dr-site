@@ -448,7 +448,7 @@ body.tx-page-home {
   z-index: 10;
   display: flex;
   align-items: flex-end;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 1.5rem;
   padding-bottom: calc(clamp(5rem, 9vw, 8rem) + 0.5rem);
   pointer-events: none;
@@ -456,13 +456,6 @@ body.tx-page-home {
 
 .tx-stage-footer > * {
   pointer-events: auto;
-}
-
-.tx-demo-note {
-  max-width: 26rem;
-  font-size: 0.75rem;
-  line-height: 1.6;
-  color: rgba(148, 163, 184, 0.85);
 }
 
 .tx-view-toggle {
@@ -865,6 +858,7 @@ body.tx-page-home {
   grid-template-columns: minmax(0, 1fr);
   gap: 1.6rem;
   margin-top: clamp(3rem, 6vw, 4rem);
+  padding-bottom: clamp(3rem, 6vw, 4.5rem);
 }
 
 @media (min-width: 640px) {
@@ -978,14 +972,6 @@ body.tx-page-home {
   transform: translateY(8px);
 }
 
-.tx-band-source {
-  margin-top: clamp(3.5rem, 7vw, 5rem);
-  border-top: 1px solid var(--h-border);
-  padding-block: 1.25rem clamp(3rem, 6vw, 4rem);
-  font: 400 0.75rem var(--band-mono);
-  color: var(--h-faint);
-}
-
 @media (max-width: 760px) {
   .tx-band::before {
     background: linear-gradient(180deg, var(--h-bg) 0, rgba(4, 7, 15, 0) 4rem, rgba(4, 7, 15, 0.2) 11rem, rgba(4, 7, 15, 0.84) 24rem, rgba(4, 7, 15, 0.92) 100%);
@@ -1091,13 +1077,6 @@ body.tx-page-home {
   margin-top: 0.5rem;
 }
 
-.tx-mode-note {
-  margin-top: 0.75rem;
-  padding-left: 1.25rem;
-  font-size: 0.8125rem;
-  color: var(--h-faint);
-}
-
 .tx-mode-stage {
   position: relative;
   aspect-ratio: 1.47;
@@ -1155,10 +1134,6 @@ body.tx-page-home {
     font-size: 0.9375rem;
     line-height: 1.65;
     color: var(--h-muted);
-  }
-
-  .tx-mode-note {
-    padding-left: 0;
   }
 }
 

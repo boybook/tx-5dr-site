@@ -67,7 +67,6 @@ function onKeydown(event: KeyboardEvent, index: number) {
             </button>
           </div>
           <p class="tx-mode-detail">{{ t(`modes.${activeMode.key}Body`) }}</p>
-          <p class="tx-mode-note">{{ t('modes.faxNote') }}</p>
         </div>
 
         <div id="tx-mode-panel" class="tx-mode-stage tx-shot tx-reveal" role="tabpanel" style="--i: 1">

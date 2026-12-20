@@ -251,8 +251,6 @@ onBeforeUnmount(() => {
           <p>{{ t(`features.${item.key}Body`) }}</p>
         </div>
       </div>
-
-      <p class="tx-band-source">{{ t('features.source') }}</p>
     </div>
   </section>
 </template>

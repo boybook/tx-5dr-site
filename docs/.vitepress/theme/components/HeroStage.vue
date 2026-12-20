@@ -93,7 +93,6 @@ onBeforeUnmount(() => {
     </div>
 
     <div class="tx-container tx-stage-footer">
-      <p class="tx-demo-note">{{ t('hero.demoNote') }}</p>
       <div class="tx-view-toggle" :style="{ visibility: globeReady ? 'visible' : 'hidden' }">
         <button type="button" :aria-pressed="view === 'globe'" @click="setView('globe')">{{ t('hero.viewGlobe') }}</button>
         <button type="button" :aria-pressed="view === 'flat'" @click="setView('flat')">{{ t('hero.viewFlat') }}</button>
